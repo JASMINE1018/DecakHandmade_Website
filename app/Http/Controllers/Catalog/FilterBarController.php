@@ -39,7 +39,7 @@ class FilterBarController extends Controller
             $selected = [$selected];
         }
 
-        return array_values(array_filter($selected, fn ($value) => is_string($value) && $value !== ''));
+        return array_values(array_unique(array_filter($selected, fn ($value) => is_string($value) && $value !== '')));
     }
 
     /**
