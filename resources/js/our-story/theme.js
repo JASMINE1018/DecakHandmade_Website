@@ -9,13 +9,13 @@ export const FONTS = {
  * Nama berkas sengaja deskriptif agar mudah dipetakan.
  */
 export const STORY_IMAGES = {
-    hero: 'images/story/hero-keychain-in-hand.jpg',
-    keychainFlower: 'images/story/crochet-keychain-flower.jpg',
-    workshop: 'images/story/workshop-tools.jpg',
-    team: 'images/story/team-conversation.jpg',
-    livingRoom: 'images/story/living-room.jpg',
-    flatlay: 'images/story/clothing-flatlay.jpg',
-    kraftTote: 'images/story/kraft-tote.jpg',
+    hero: 'images/story/Screenshot 2026-11-22 101847.webp',
+    keychainFlower: 'images/story/Screenshot 2026-11-22 102931.webp',
+    workshop: 'images/story/Screenshot 2026-11-22 103529.webp',
+    team: 'images/story/Screenshot 2026-11-22 104015.webp',
+    livingRoom: 'images/story/Screenshot 2026-11-22 104700.webp',
+    flatlay: 'images/story/Screenshot 2026-11-22 105148.webp',
+    kraftTote: 'images/story/Screenshot 2026-11-22 105602.webp',
 };
 
 /** Nomor contoh; ganti dengan nomor WhatsApp layanan pelanggan Decak. */

@@ -22,7 +22,7 @@ export default function StoryFooter({ homeUrl, catalogUrl, storyUrl, testimonial
     const socialLinks = [
         {
             label: 'Instagram Decak Handmade',
-            href: 'https://instagram.com/decak.handmade',
+            href: 'https://www.instagram.com/decak_handmades?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==',
             icon: InstagramIcon,
         },
     ];
@@ -83,7 +83,7 @@ export default function StoryFooter({ homeUrl, catalogUrl, storyUrl, testimonial
                     <ul className="space-y-3 text-xs text-[#A89F96]">
                         <li>
                             <a
-                                href="https://instagram.com/decak.handmade"
+                                href="https://www.instagram.com/decak_handmades?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw=="
                                 target="_blank"
                                 rel="noreferrer"
                                 className={`transition-colors hover:text-white ${FOCUS_RING}`}

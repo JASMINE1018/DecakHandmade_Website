@@ -52,17 +52,13 @@ export default function Navbar({ cartCount = 0, appUrl = '', onOpenCart = null }
                 <a
                     href={href('/home')}
                     aria-label="Decak Handmade — Home"
-                    className={`flex w-fit flex-col items-start leading-none ${FOCUS_RING}`}
+                    className={`flex w-fit items-center ${FOCUS_RING}`}
                 >
-                    <span
-                        className="text-[1.75rem] leading-[0.85] tracking-tight text-[#B86B4B]"
-                        style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                    >
-                        decak
-                    </span>
-                    <span className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.25em] text-[#B86B4B]">
-                        HANDMADE
-                    </span>
+                    <img
+                        src="/images/Untitled46_20261017121445.png"
+                        alt="Decak Handmade Logo"
+                        className="h-12 w-auto object-contain"
+                    />
                 </a>
 
                 {/* Desktop navigation */}

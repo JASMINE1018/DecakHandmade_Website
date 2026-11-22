@@ -67,10 +67,10 @@ function HeroSection({ image }) {
             className="grid min-h-[620px] grid-cols-1 bg-[#F9F6F1] md:grid-cols-2"
         >
             <div className="story-hero-media min-h-[400px] overflow-hidden bg-[#E7E1D7] md:min-h-[620px]">
-                {/* Foto: /images/story/hero-keychain-in-hand.jpg */}
+                {/* Foto: /images/story/Screenshot 2026-11-22 101847.webp */}
                 <img
                     src={image(STORY_IMAGES.hero)}
-                    alt="Hand holding a purple floral crochet keychain by Decak Handmade"
+                    alt="Decak Handmade tote bags collection on display"
                     className="block h-full w-full object-cover"
                     loading="eager"
                     fetchPriority="high"
@@ -158,11 +158,11 @@ function StartingSection({ image }) {
                     className="story-media overflow-hidden md:col-span-6"
                     delay={120}
                 >
-                    {/* Foto: /images/story/crochet-keychain-flower.jpg */}
+                    {/* Foto: /images/story/Screenshot 2026-11-22 102931.webp */}
                     <img
                         src={image(STORY_IMAGES.keychainFlower)}
-                        alt="Olive green crochet keychain with pink floral pattern on a neutral background"
-                        className="block aspect-square w-full border border-[#DCD5CB] bg-[#E7E1D7] object-cover"
+                        alt="Decak Handmade wooden chalkboard sign and handcrafted products"
+                        className="block aspect-[4/3] w-full rounded-lg border border-[#DCD5CB] bg-[#E7E1D7] object-cover object-left-bottom shadow-xs sm:aspect-[4/3] md:aspect-[4/3]"
                         loading="lazy"
                         decoding="async"
                     />
@@ -179,11 +179,11 @@ function MadeWithHeartSection({ image }) {
                 variant="curtain-down"
                 className="story-media overflow-hidden border-y border-[#DCD5CB] bg-[#E7E1D7]"
             >
-                {/* Foto: /images/story/workshop-tools.jpg */}
+                {/* Foto: /images/story/Screenshot 2026-11-22 103529.webp */}
                 <img
                     src={image(STORY_IMAGES.workshop)}
-                    alt="Sewing tools and craft supplies neatly arranged on a workbench"
-                    className="block h-[360px] w-full object-cover md:h-[420px]"
+                    alt="Decak Handmade exhibition booth and fabric craft showcase"
+                    className="block h-[380px] w-full object-cover object-center md:h-[460px] lg:h-[500px]"
                     loading="lazy"
                     decoding="async"
                 />
@@ -278,11 +278,11 @@ function BentoGallerySection({ image, catalogUrl }) {
                         variant="image"
                         className="story-media overflow-hidden border border-[#DCD5CB] bg-[#E7E1D7] md:col-span-5"
                     >
-                        {/* Foto: /images/story/team-conversation.jpg */}
+                        {/* Foto: /images/story/Screenshot 2026-11-22 104015.webp */}
                         <img
                             src={image(STORY_IMAGES.team)}
-                            alt="Three people discussing around a cafe table with laptops and notebooks"
-                            className="block h-full min-h-[380px] w-full object-cover"
+                            alt="Decak Handmade founder at craft exhibition booth"
+                            className="block h-full min-h-[400px] w-full object-cover object-top"
                             loading="lazy"
                             decoding="async"
                         />
@@ -294,11 +294,11 @@ function BentoGallerySection({ image, catalogUrl }) {
                             className="story-media overflow-hidden border border-[#DCD5CB] bg-[#E7E1D7]"
                             delay={90}
                         >
-                            {/* Foto: /images/story/living-room.jpg */}
+                            {/* Foto: /images/story/Screenshot 2026-11-22 104700.webp */}
                             <img
                                 src={image(STORY_IMAGES.livingRoom)}
-                                alt="Neutral-toned living room styled with a sofa, rug, and woven decor"
-                                className="block h-[210px] w-full object-cover"
+                                alt="Decak Handmade cushion on a desk chair"
+                                className="block h-[230px] w-full object-cover object-center sm:h-[250px]"
                                 loading="lazy"
                                 decoding="async"
                             />
@@ -309,11 +309,11 @@ function BentoGallerySection({ image, catalogUrl }) {
                             className="story-media overflow-hidden border border-[#DCD5CB] bg-[#E7E1D7]"
                             delay={180}
                         >
-                            {/* Foto: /images/story/clothing-flatlay.jpg */}
+                            {/* Foto: /images/story/Screenshot 2026-11-22 105148.webp */}
                             <img
                                 src={image(STORY_IMAGES.flatlay)}
-                                alt="Knitwear and jeans styled flat on white linen with a tulip stem"
-                                className="block h-[210px] w-full object-cover"
+                                alt="Decak Handmade bag display and workshop wall"
+                                className="block h-[230px] w-full object-cover object-center sm:h-[250px]"
                                 loading="lazy"
                                 decoding="async"
                             />
@@ -352,13 +352,13 @@ function KeepCreatingSection({ image }) {
         >
             <Reveal
                 variant="curtain-left"
-                className="story-media min-h-[380px] overflow-hidden border-r border-[#DCD5CB] bg-[#E7E1D7]"
+                className="story-media min-h-[380px] overflow-hidden border-r border-[#DCD5CB] bg-[#E7E1D7] md:min-h-[560px]"
             >
-                {/* Foto: /images/story/kraft-tote.jpg */}
+                {/* Foto: /images/story/Screenshot 2026-11-22 105602.webp */}
                 <img
                     src={image(STORY_IMAGES.kraftTote)}
-                    alt="Plain kraft tote bag with handles on a light grey background"
-                    className="block h-full min-h-[380px] w-full object-cover"
+                    alt="Decak Handmade patchwork cushion on a patterned designer chair"
+                    className="block h-full min-h-[380px] w-full object-cover object-center md:min-h-[560px]"
                     loading="lazy"
                     decoding="async"
                 />

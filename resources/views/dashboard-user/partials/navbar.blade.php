@@ -1,13 +1,8 @@
 <header x-data="{ mobileOpen: false }" class="sticky top-0 z-40 border-b border-[#E5E0D8] bg-[#F9F6F1]/95 backdrop-blur-md">
     <div class="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr] md:px-10 lg:px-16">
         {{-- ── Left: Logo ── --}}
-        <a href="{{ route('home') }}" aria-label="Decak Handmade — Home" class="flex w-fit flex-col items-start leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B]">
-            <span class="text-[1.75rem] leading-[0.85] tracking-tight text-[#B86B4B]" style="font-family: 'Playfair Display', Georgia, serif;">
-                decak
-            </span>
-            <span class="mt-1.5 text-[9px] font-medium uppercase tracking-[0.25em] text-[#B86B4B]">
-                HANDMADE
-            </span>
+        <a href="{{ route('home') }}" aria-label="Decak Handmade — Home" class="flex w-fit items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B]">
+            <img src="{{ asset('images/Untitled46_20261017121445.png') }}" alt="Decak Handmade Logo" class="h-12 w-auto object-contain">
         </a>
 
         {{-- ── Centre: Nav links (desktop) ── --}}

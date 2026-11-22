@@ -1,7 +1,7 @@
 const footerLinks = [
     { label: 'Help', href: '#help' },
     { label: 'Shipping & returns', href: '#shipping-returns' },
-    { label: '@decak.handmade', href: 'https://instagram.com/decak.handmade', external: true },
+    { label: '@decak.handmade', href: 'https://www.instagram.com/decak_handmades?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==', external: true },
 ];
 
 export default function Footer() {
