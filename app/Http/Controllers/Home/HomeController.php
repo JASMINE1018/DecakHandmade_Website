@@ -21,6 +21,10 @@ class HomeController extends Controller
      * @var array<string, string>
      */
     private const PRODUCT_FALLBACKS = [
+        'rajut' => 'images/home/cat-bag.jpg',
+        'aksesori' => 'images/home/cat-bag-hanger.jpg',
+        'dekorasi-rumah' => 'images/home/interior.jpg',
+        'hadiah-souvenir' => 'images/home/cat-pillow.jpg',
         'handmade-bag' => 'images/products/tote-senja-natural-front.svg',
         'bag-charm' => 'images/home/bag-charm.jpg',
         'pouch' => 'images/products/tote-senja-natural-detail.svg',
@@ -162,24 +166,24 @@ class HomeController extends Controller
     private function categories(): array
     {
         $summaries = [
-            'handmade-bag' => 'Everyday carry, shaped by hand.',
-            'bag-charm' => 'Small details that tell your story.',
-            'pillow' => 'Softness for slower, warmer rooms.',
-            'home-accessories' => 'Little rituals, thoughtfully made.',
+            'rajut' => 'Everyday carry and warm pieces, shaped by hand.',
+            'aksesori' => 'Small details and charms that tell your story.',
+            'dekorasi-rumah' => 'Handcrafted touches for warm, cozy rooms.',
+            'hadiah-souvenir' => 'Thoughtful gift packages for special moments.',
         ];
 
         $images = [
-            'handmade-bag' => 'images/home/cat-bag.jpg',
-            'bag-charm' => 'images/home/cat-bag-hanger.jpg',
-            'pillow' => 'images/home/cat-pillow.jpg',
-            'home-accessories' => 'images/home/cat-house-accessories.jpg',
+            'rajut' => 'images/home/Screenshot 2026-11-22 124540.webp',
+            'aksesori' => 'images/home/Screenshot 2026-11-22 125810.webp',
+            'dekorasi-rumah' => 'images/home/Screenshot 2026-11-22 130156.webp',
+            'hadiah-souvenir' => 'images/home/Screenshot 2026-11-22 130728.webp',
         ];
 
         $names = [
-            'handmade-bag' => 'Bag',
-            'bag-charm' => 'Bag Hanger',
-            'pillow' => 'Pillow',
-            'home-accessories' => 'House Accessories',
+            'rajut' => 'Knitwear',
+            'aksesori' => 'Accessories',
+            'dekorasi-rumah' => 'Home Decor',
+            'hadiah-souvenir' => 'Gifts & Souvenirs',
         ];
 
         return collect($summaries)

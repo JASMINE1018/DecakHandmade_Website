@@ -199,8 +199,8 @@
                 {{-- Pagination dots + arrows --}}
                 <div class="mt-8 flex items-center justify-center gap-3">
                     <button type="button" @click="goTo(current - 1)" aria-label="Previous products"
-                            class="inline-flex h-8 w-8 items-center justify-center text-ink/70 transition-colors hover:text-ink">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5">
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C16D54] text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#a85942] hover:shadow-md hover:shadow-[#C16D54]/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="h-4 w-4">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
                         </svg>
                     </button>
@@ -215,8 +215,8 @@
                     </div>
 
                     <button type="button" @click="goTo(current + 1)" aria-label="Next products"
-                            class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C16D54] text-white shadow-sm transition-colors hover:bg-[#a85942]">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5">
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C16D54] text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#a85942] hover:shadow-md hover:shadow-[#C16D54]/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="h-4 w-4">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                         </svg>
                     </button>
@@ -314,7 +314,7 @@
                 {{-- Card 3: Let's Collaborate --}}
                 <article style="transition-delay: 240ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md">
                     <div class="overflow-hidden">
-                        <img src="{{ asset('images/home/collab-workshop.jpg') }}" alt="Collaboration workshop with Decak Handmade"
+                        <img src="{{ asset('images/home/collaborate-photo.webp') }}" alt="Collaboration workshop with Decak Handmade"
                              class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out hover:scale-105">
                     </div>
                     <div class="flex flex-1 flex-col p-4">
@@ -349,13 +349,13 @@
 
             {{-- Slider navigation dots + arrows --}}
             <div class="mt-8 flex items-center gap-3">
-                <button type="button" aria-label="Previous page" class="inline-flex h-8 w-8 items-center justify-center text-ink/70 transition-colors hover:text-ink">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5">
+                <button type="button" aria-label="Previous page" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C16D54] text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#a85942] hover:shadow-md hover:shadow-[#C16D54]/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="h-4 w-4">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
                     </svg>
                 </button>
-                <button type="button" aria-label="Next page" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C16D54] text-white shadow-sm transition-colors hover:bg-[#a85942]">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5">
+                <button type="button" aria-label="Next page" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C16D54] text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#a85942] hover:shadow-md hover:shadow-[#C16D54]/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="h-4 w-4">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                     </svg>
                 </button>
