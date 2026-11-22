@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Services\MidtransService;
+use App\Services\OrderService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -63,8 +64,27 @@ class OrderController extends Controller
             $paymentHolder = config('midtrans.manual_bank.account_holder', 'Decak Handmade');
             $paymentQrisUrl = $order->payment_qris_url;
 
+            // Cek status otomatis ke Midtrans jika belum lunas
+            if (! $order->isPaid() && $this->midtransService->isConfigured() && in_array($order->status, [Order::STATUS_PROCESSING, 'pending'], true)) {
+                $statusRes = $this->midtransService->getStatus($order->order_number);
+                $transStatus = $statusRes['transaction_status'] ?? null;
+
+                if (in_array($transStatus, ['capture', 'settlement'], true)) {
+                    if (($statusRes['fraud_status'] ?? '') !== 'challenge') {
+                        app(OrderService::class)->markAsPaid(
+                            $order,
+                            null,
+                            "Pembayaran otomatis terverifikasi lunas saat cek status ({$transStatus})",
+                        );
+                        $order->refresh();
+                    }
+                } elseif (in_array($transStatus, ['cancel', 'deny', 'expire'], true)) {
+                    $order->update(['payment_status' => $transStatus]);
+                }
+            }
+
             // Generate QRIS live jika metode ewallet tapi QRIS URL belum tersedia
-            if ($paymentMethod === 'ewallet' && empty($paymentQrisUrl) && in_array($order->status, [Order::STATUS_PROCESSING, 'pending'], true)) {
+            if ($paymentMethod === 'ewallet' && empty($paymentQrisUrl) && in_array($order->status, [Order::STATUS_PROCESSING, 'pending'], true) && ! $order->isPaid()) {
                 if ($this->midtransService->isConfigured()) {
                     $paymentRes = $this->midtransService->chargeQris($order);
                     if (! empty($paymentRes['qris_url'])) {
@@ -87,9 +107,11 @@ class OrderController extends Controller
                 'total' => $order->grand_total,
                 'courier' => $order->courier ?? 'Kurir Decak',
                 'trackingNumber' => $order->tracking_number ?? '-',
-                'estimate' => $order->completed_at ? 'Tiba ' . $order->completed_at->translatedFormat('d F Y') : 'Estimasi 2–4 hari kerja',
+                'estimate' => $order->completed_at ? 'Tiba '.$order->completed_at->translatedFormat('d F Y') : 'Estimasi 2–4 hari kerja',
                 'paymentMethod' => $paymentMethod,
                 'paymentStatus' => $order->payment_status ?? 'pending',
+                'paymentStatusLabel' => $order->paymentStatusLabel(),
+                'isPaid' => $order->isPaid(),
                 'paymentBank' => $paymentBank,
                 'paymentVaNumber' => $paymentVaNumber,
                 'paymentHolder' => $paymentHolder,
@@ -97,7 +119,7 @@ class OrderController extends Controller
                 'items' => $order->items->map(function ($item) {
                     return [
                         'title' => $item->product_name,
-                        'variant' => 'SKU: ' . ($item->sku ?? '-'),
+                        'variant' => 'SKU: '.($item->sku ?? '-'),
                         'qty' => $item->quantity,
                         'price' => $item->unit_price,
                         'image' => $item->product ? $item->product->getImageUrl('thumb') : '/images/products/tote-senja.png',
@@ -106,7 +128,7 @@ class OrderController extends Controller
                 'history' => $order->statusHistories->map(function ($h) {
                     return [
                         'time' => $h->created_at->translatedFormat('d M Y H:i'),
-                        'desc' => $h->note ?? ('Status diubah ke ' . $h->to_status),
+                        'desc' => $h->note ?? ('Status diubah ke '.$h->to_status),
                     ];
                 }),
             ];

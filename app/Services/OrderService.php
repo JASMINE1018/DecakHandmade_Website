@@ -205,9 +205,9 @@ class OrderService
         });
     }
 
-    public function markAsPaid(Order $order, Admin $admin): Order
+    public function markAsPaid(Order $order, ?Admin $admin = null, string $note = 'Pembayaran dikonfirmasi manual oleh admin (Lunas)'): Order
     {
-        return DB::transaction(function () use ($order, $admin) {
+        return DB::transaction(function () use ($order, $admin, $note) {
             /** @var Order $locked */
             $locked = Order::query()->lockForUpdate()->findOrFail($order->id);
 
@@ -219,12 +219,14 @@ class OrderService
                 'order_id' => $locked->id,
                 'from_status' => $locked->status,
                 'to_status' => $locked->status,
-                'note' => 'Pembayaran dikonfirmasi manual oleh admin (Lunas)',
-                'changed_by' => $admin->id,
+                'note' => $note,
+                'changed_by' => $admin?->id,
                 'created_at' => now(),
             ]);
 
-            $this->audit->record('order.payment_confirmed', $locked, ['payment_status' => $before], ['payment_status' => 'settlement'], $admin);
+            if ($admin) {
+                $this->audit->record('order.payment_confirmed', $locked, ['payment_status' => $before], ['payment_status' => 'settlement'], $admin);
+            }
 
             return $locked->fresh();
         });

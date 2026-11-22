@@ -248,8 +248,9 @@
                         <span class="text-xs text-[#7a6f68]">Total Tagihan</span>
                         <div class="text-lg font-bold text-[#c06547]" x-text="formatRupiah(currentPayment?.total)"></div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#faeee5] text-[#b45339] uppercase"
-                        x-text="currentPayment?.paymentStatus || 'pending'">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-semibold"
+                        :class="currentPayment?.isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-[#faeee5] text-[#b45339]'"
+                        x-text="currentPayment?.paymentStatusLabel || 'Belum Lunas'">
                     </span>
                 </div>
 

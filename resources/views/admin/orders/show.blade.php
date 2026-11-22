@@ -167,14 +167,38 @@
                 </div>
 
                 @unless ($order->isPaid() || $order->status === \App\Models\Order::STATUS_CANCELLED)
-                    <form method="POST" action="{{ route('admin.orders.payment.update', $order) }}" class="mt-4 pt-3 border-t border-line" onsubmit="return confirm('Konfirmasi bahwa pembayaran pesanan ini telah diterima / lunas?')">
-                        @csrf
-                        @method('PATCH')
-                        <button type="submit" class="admin-btn-secondary w-full text-xs">
-                            <x-icon name="check" class="h-4 w-4 text-emerald-600" />
-                            Konfirmasi Pembayaran (Tandai Lunas)
-                        </button>
-                    </form>
+                    <div class="mt-4 pt-3 border-t border-line space-y-2.5">
+                        {{-- Tombol Cek / Sinkronkan Status Midtrans --}}
+                        <form method="POST" action="{{ route('admin.orders.payment.sync', $order) }}">
+                            @csrf
+                            <button type="submit" class="admin-btn-secondary w-full text-xs justify-center py-2.5 shadow-2xs font-semibold">
+                                <x-icon name="arrow-path" class="h-4 w-4 text-brand-600" />
+                                Cek / Sinkronkan Status Otomatis
+                            </button>
+                        </form>
+
+                        {{-- Tombol Cadangan Manual (Opsi C: Override darurat) --}}
+                        <div x-data="{ openManual: false }" class="pt-1">
+                            <button type="button" @click="openManual = !openManual" class="w-full text-center text-xs text-brand-700 hover:text-brand-900 font-medium py-1 flex items-center justify-center gap-1.5 transition-colors">
+                                <x-icon name="information-circle" class="h-3.5 w-3.5 text-brand-500" />
+                                <span>Pembayaran transfer manual langsung?</span>
+                            </button>
+
+                            <div x-show="openManual" x-cloak class="mt-2 p-3.5 rounded-xl border border-line bg-white shadow-2xs text-left space-y-3">
+                                <p class="text-xs text-muted leading-relaxed">
+                                    Gunakan konfirmasi manual ini jika pelanggan mengirim bukti transfer langsung ke rekening bank Anda (tanpa melalui sistem QRIS / Virtual Account Midtrans).
+                                </p>
+                                <form method="POST" action="{{ route('admin.orders.payment.update', $order) }}" onsubmit="return confirm('Konfirmasi manual: Anda yakin ingin menandai pesanan ini LUNAS sekarang?')">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="admin-btn-primary w-full text-xs py-2 justify-center">
+                                        <x-icon name="check" class="h-4 w-4" />
+                                        <span>Konfirmasi Pembayaran Manual (Tandai Lunas)</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
                 @endunless
             </div>
 

@@ -92,7 +92,7 @@ class Order extends Model
     }
 
     public const PAYMENT_STATUSES = [
-        'pending' => 'Menunggu Pembayaran',
+        'pending' => 'Belum Lunas',
         'settlement' => 'Lunas',
         'paid' => 'Lunas',
         'capture' => 'Lunas',

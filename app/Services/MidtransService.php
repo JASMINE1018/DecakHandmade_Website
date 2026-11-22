@@ -10,8 +10,11 @@ use Illuminate\Support\Facades\Log;
 class MidtransService
 {
     private string $serverKey;
+
     private bool $isProduction;
+
     private string $baseUrl;
+
     private Client $httpClient;
 
     public function __construct()
@@ -79,11 +82,11 @@ class MidtransService
         ];
 
         try {
-            $response = $this->httpClient->post($this->baseUrl . '/charge', [
+            $response = $this->httpClient->post($this->baseUrl.'/charge', [
                 'headers' => [
                     'Accept' => 'application/json',
                     'Content-Type' => 'application/json',
-                    'Authorization' => 'Basic ' . base64_encode($this->serverKey . ':'),
+                    'Authorization' => 'Basic '.base64_encode($this->serverKey.':'),
                 ],
                 'json' => $params,
             ]);
@@ -102,14 +105,15 @@ class MidtransService
             }
 
             if (! $qrisUrl && ! empty($body['qr_string'])) {
-                $qrisUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' . urlencode($body['qr_string']);
+                $qrisUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='.urlencode($body['qr_string']);
             }
 
             // Jika order sudah pernah dibuat di Midtrans (status 406 duplicate)
             if (! $qrisUrl && isset($body['status_code']) && (string) $body['status_code'] === '406') {
                 $statusRes = $this->getStatus($order->order_number);
                 if (! empty($statusRes['transaction_id'])) {
-                    $qrisUrl = $this->baseUrl . '/qris/' . $statusRes['transaction_id'] . '/qr-code';
+                    $qrisUrl = $this->baseUrl.'/qris/'.$statusRes['transaction_id'].'/qr-code';
+
                     return [
                         'status' => $statusRes['transaction_status'] ?? 'pending',
                         'qris_url' => $qrisUrl,
@@ -124,7 +128,7 @@ class MidtransService
                 'raw' => $body,
             ];
         } catch (Exception $e) {
-            Log::error('Midtrans QRIS Charge Error: ' . $e->getMessage(), ['order' => $order->order_number]);
+            Log::error('Midtrans QRIS Charge Error: '.$e->getMessage(), ['order' => $order->order_number]);
 
             return [
                 'status' => 'pending',
@@ -177,11 +181,11 @@ class MidtransService
         ];
 
         try {
-            $response = $this->httpClient->post($this->baseUrl . '/charge', [
+            $response = $this->httpClient->post($this->baseUrl.'/charge', [
                 'headers' => [
                     'Accept' => 'application/json',
                     'Content-Type' => 'application/json',
-                    'Authorization' => 'Basic ' . base64_encode($this->serverKey . ':'),
+                    'Authorization' => 'Basic '.base64_encode($this->serverKey.':'),
                 ],
                 'json' => $params,
             ]);
@@ -202,7 +206,7 @@ class MidtransService
                 'raw' => $body,
             ];
         } catch (Exception $e) {
-            Log::error('Midtrans Bank Transfer Charge Error: ' . $e->getMessage(), ['order' => $order->order_number]);
+            Log::error('Midtrans Bank Transfer Charge Error: '.$e->getMessage(), ['order' => $order->order_number]);
             $fallback = config('midtrans.manual_bank');
 
             return [
@@ -226,18 +230,32 @@ class MidtransService
         }
 
         try {
-            $response = $this->httpClient->get($this->baseUrl . '/' . $orderId . '/status', [
+            $response = $this->httpClient->get($this->baseUrl.'/'.$orderId.'/status', [
                 'headers' => [
                     'Accept' => 'application/json',
-                    'Authorization' => 'Basic ' . base64_encode($this->serverKey . ':'),
+                    'Authorization' => 'Basic '.base64_encode($this->serverKey.':'),
                 ],
             ]);
 
             return json_decode((string) $response->getBody(), true) ?? [];
         } catch (Exception $e) {
-            Log::error('Midtrans Get Status Error: ' . $e->getMessage(), ['order_id' => $orderId]);
+            Log::error('Midtrans Get Status Error: '.$e->getMessage(), ['order_id' => $orderId]);
 
             return [];
         }
+    }
+
+    /**
+     * Verifikasi signature notification dari Midtrans.
+     */
+    public function isValidSignature(string $orderId, string $statusCode, string $grossAmount, string $signatureKey): bool
+    {
+        if (empty($this->serverKey)) {
+            return false;
+        }
+
+        $expected = hash('sha512', $orderId.$statusCode.$grossAmount.$this->serverKey);
+
+        return hash_equals($expected, $signatureKey);
     }
 }

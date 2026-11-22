@@ -16,7 +16,16 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\Catalog\CatalogController;
 use App\Http\Controllers\Catalog\DetailCatalogController;
 use App\Http\Controllers\Home\HomeController;
+use App\Http\Controllers\MidtransWebhookController;
 use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Midtrans Webhook / Callback Route
+|--------------------------------------------------------------------------
+*/
+Route::post('midtrans/notification', [MidtransWebhookController::class, 'handle'])->name('midtrans.notification');
+Route::post('midtrans/callback', [MidtransWebhookController::class, 'handle'])->name('midtrans.callback');
 
 /*
 |--------------------------------------------------------------------------
@@ -84,6 +93,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('orders', OrderController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
         Route::patch('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status.update');
+        Route::post('orders/{order}/payment/sync', [OrderController::class, 'syncPayment'])->name('orders.payment.sync');
         Route::patch('orders/{order}/payment', [OrderController::class, 'markAsPaid'])->name('orders.payment.update');
         Route::post('orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
 

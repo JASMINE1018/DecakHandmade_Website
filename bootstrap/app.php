@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Middleware\EnsureAdminIsActive;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -12,8 +14,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->validateCsrfTokens(except: [
+            'midtrans/notification',
+            'midtrans/callback',
+        ]);
+
         $middleware->alias([
-            'admin.active' => \App\Http\Middleware\EnsureAdminIsActive::class,
+            'admin.active' => EnsureAdminIsActive::class,
         ]);
 
         $middleware->redirectGuestsTo(function (Request $request) {
@@ -25,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $middleware->redirectUsersTo(function (Request $request) {
-            if (\Illuminate\Support\Facades\Auth::guard('customer')->check() || $request->is('user') || $request->is('user/*')) {
+            if (Auth::guard('customer')->check() || $request->is('user') || $request->is('user/*')) {
                 return route('user.dashboard');
             }
 

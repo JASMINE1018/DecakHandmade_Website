@@ -10,6 +10,7 @@ use App\Http\Requests\UpdateOrderStatusRequest;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
+use App\Services\MidtransService;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -57,8 +58,28 @@ class OrderController extends Controller
         return redirect()->route('admin.orders.show', $order)->with('success', 'Pesanan '.$order->order_number.' dibuat.');
     }
 
-    public function show(Order $order): View
+    public function show(Order $order, MidtransService $midtransService, OrderService $orderService): View
     {
+        // Cek status otomatis ke Midtrans jika belum lunas
+        if (! $order->isPaid() && $midtransService->isConfigured() && in_array($order->status, [Order::STATUS_PROCESSING, 'pending'], true)) {
+            $statusRes = $midtransService->getStatus($order->order_number);
+            $transStatus = $statusRes['transaction_status'] ?? null;
+
+            if (in_array($transStatus, ['capture', 'settlement'], true)) {
+                if (($statusRes['fraud_status'] ?? '') !== 'challenge') {
+                    $orderService->markAsPaid(
+                        $order,
+                        null,
+                        "Pembayaran otomatis terverifikasi lunas via Midtrans ({$transStatus})",
+                    );
+                    $order->refresh();
+                }
+            } elseif (in_array($transStatus, ['cancel', 'deny', 'expire'], true)) {
+                $order->update(['payment_status' => $transStatus]);
+                $order->refresh();
+            }
+        }
+
         $order->load([
             'customer',
             'creator',
@@ -119,6 +140,38 @@ class OrderController extends Controller
         );
 
         return redirect()->route('admin.orders.show', $order)->with('success', 'Status pesanan diperbarui.');
+    }
+
+    public function syncPayment(Order $order, MidtransService $midtransService, OrderService $orderService): RedirectResponse
+    {
+        if ($order->isPaid()) {
+            return redirect()->route('admin.orders.show', $order)->with('info', 'Status pembayaran sudah Lunas.');
+        }
+
+        if (! $midtransService->isConfigured()) {
+            return redirect()->route('admin.orders.show', $order)->withErrors(['payment' => 'Konfigurasi Midtrans belum lengkap.']);
+        }
+
+        $statusRes = $midtransService->getStatus($order->order_number);
+        $transStatus = $statusRes['transaction_status'] ?? null;
+
+        if (in_array($transStatus, ['capture', 'settlement'], true)) {
+            if (($statusRes['fraud_status'] ?? '') !== 'challenge') {
+                $orderService->markAsPaid(
+                    $order,
+                    null,
+                    "Pembayaran otomatis terverifikasi lunas saat sinkronisasi manual ({$transStatus})",
+                );
+
+                return redirect()->route('admin.orders.show', $order)->with('success', 'Status pembayaran berhasil disinkronkan: LUNAS.');
+            }
+        } elseif (in_array($transStatus, ['cancel', 'deny', 'expire'], true)) {
+            $order->update(['payment_status' => $transStatus]);
+
+            return redirect()->route('admin.orders.show', $order)->with('info', "Status pembayaran Midtrans: {$transStatus}.");
+        }
+
+        return redirect()->route('admin.orders.show', $order)->with('info', 'Status pembayaran di Midtrans masih belum dibayar (pending).');
     }
 
     public function markAsPaid(Order $order, OrderService $service, Request $request): RedirectResponse
