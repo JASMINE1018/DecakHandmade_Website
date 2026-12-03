@@ -282,10 +282,10 @@
 
             <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 {{-- Card 1: What they say about Decak --}}
-                <article style="transition-delay: 0ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md">
+                <article style="transition-delay: 0ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm">
                     <div class="overflow-hidden">
                         <img src="{{ asset('images/home/testimonial-lalisa.webp') }}" alt="Customer product Decak Handmade"
-                             class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out hover:scale-105">
+                             class="aspect-[16/10] w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col p-4">
                         <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#B86B4B]">WHAT THEY SAY ABOUT DECAK</p>
@@ -297,10 +297,10 @@
                 </article>
 
                 {{-- Card 2: Our Customers --}}
-                <article style="transition-delay: 120ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md">
+                <article style="transition-delay: 120ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm">
                     <div class="overflow-hidden">
                         <img src="{{ asset('images/home/customer-terry.webp') }}" alt="Customer portrait"
-                             class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out hover:scale-105">
+                             class="aspect-[16/10] w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col p-4">
                         <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#B86B4B]">OUR CUSTOMERS</p>
@@ -312,10 +312,10 @@
                 </article>
 
                 {{-- Card 3: Let's Collaborate --}}
-                <article style="transition-delay: 240ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md">
+                <article style="transition-delay: 240ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm">
                     <div class="overflow-hidden">
                         <img src="{{ asset('images/home/collaborate-photo.webp') }}" alt="Collaboration workshop with Decak Handmade"
-                             class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out hover:scale-105">
+                             class="aspect-[16/10] w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col p-4">
                         <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#B86B4B]">LET'S COLLABORATE</p>
@@ -332,10 +332,10 @@
                 </article>
 
                 {{-- Card 4: Our Milestone --}}
-                <article style="transition-delay: 360ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md">
+                <article style="transition-delay: 360ms" class="reveal-on-scroll flex flex-col overflow-hidden rounded-xl bg-white shadow-sm">
                     <div class="overflow-hidden">
                         <img src="{{ asset('images/home/milestone-podcast.webp') }}" alt="Decak Handmade journey and milestone"
-                             class="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out hover:scale-105">
+                             class="aspect-[16/10] w-full object-cover">
                     </div>
                     <div class="flex flex-1 flex-col p-4">
                         <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#B86B4B]">OUR MILESTONE</p>
@@ -370,7 +370,7 @@
     <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" aria-label="Contact Us via WhatsApp"
        class="group fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5">
         {{-- Tooltip label --}}
-        <span class="rounded-lg bg-[#241F1E] px-3.5 py-1.5 text-xs font-medium text-white shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:bg-[#1a1615]">
+        <span class="pointer-events-none opacity-0 translate-x-2 rounded-lg bg-[#241F1E] px-3.5 py-1.5 text-xs font-medium text-white shadow-lg transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">
             Contact Us via WhatsApp
         </span>
 

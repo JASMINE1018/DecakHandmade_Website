@@ -1,5 +1,5 @@
-<aside class="lg:col-span-4 xl:col-span-3">
-    <div class="bg-[#f5eee6]/80 border border-[#e8dfd5] rounded-2xl p-5 shadow-xs sticky top-28">
+<aside class="lg:col-span-4 xl:col-span-3" x-data="{ open: false }">
+    <div class="bg-[#f5eee6]/80 border border-[#e8dfd5] rounded-2xl p-4 lg:p-5 shadow-xs lg:sticky lg:top-28">
         <!-- User Profile Intro -->
         @php
             $sidebarCustomer = $customer ?? ($currentUser ?? null);
@@ -15,18 +15,24 @@
                 : null;
             $wishlistCount = $isLoggedIn ? $sidebarCustomer->wishlists()->count() : 0;
         @endphp
-        <div class="flex items-center gap-3.5 mb-6">
-            <div class="w-12 h-12 rounded-full bg-white border border-[#e0ddd8] flex items-center justify-center font-bold text-sm text-[#5a483e] shadow-2xs">
-                <span>{{ $initials ?: 'DH' }}</span>
+        <button type="button" @click="open = !open" class="w-full flex items-center justify-between gap-3.5 text-left lg:pointer-events-none lg:mb-6" :class="open ? 'mb-4' : 'mb-0'">
+            <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 lg:w-12 lg:h-12 shrink-0 rounded-full bg-white border border-[#e0ddd8] flex items-center justify-center font-bold text-sm text-[#5a483e] shadow-2xs">
+                    <span>{{ $initials ?: 'DH' }}</span>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-semibold text-base text-[#2c2420] leading-tight truncate">{{ $fullName }}</h2>
+                    <p class="text-xs text-[#7a6f68] mt-0.5">
+                        {{ $isLoggedIn ? 'Member since ' . $joinedDate : 'Not signed in' }}
+                    </p>
+                </div>
             </div>
-            <div class="min-w-0">
-                <h2 class="font-semibold text-base text-[#2c2420] leading-tight truncate">{{ $fullName }}</h2>
-                <p class="text-xs text-[#7a6f68] mt-0.5">
-                    {{ $isLoggedIn ? 'Member since ' . $joinedDate : 'Not signed in' }}
-                </p>
-            </div>
-        </div>
+            <svg class="w-5 h-5 shrink-0 text-[#7a6f68] transition-transform duration-200 lg:hidden" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </button>
 
+        <div :class="open ? 'block' : 'hidden lg:block'">
         <div class="h-px bg-[#e5dfd8] my-4"></div>
 
         <!-- Navigation Menu Links -->
@@ -99,5 +105,6 @@
             </a>
         </div>
         @endauth
+        </div>
     </div>
 </aside>

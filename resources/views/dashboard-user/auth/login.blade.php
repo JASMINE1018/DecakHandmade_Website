@@ -27,7 +27,7 @@
     <div class="w-full flex-1 flex flex-col lg:flex-row">
         
         <!-- Left Side: Editorial Brand & Artisan Story -->
-        <div class="lg:w-1/2 p-6 sm:p-10 lg:p-14 flex flex-col justify-between bg-[#faf7f2]">
+        <div class="hidden lg:flex lg:w-1/2 p-6 sm:p-10 lg:p-14 flex-col justify-between bg-[#faf7f2]">
             <!-- Brand Logo Header -->
             <div class="mb-8">
                 <a href="{{ route('user.dashboard') }}" class="inline-block">
