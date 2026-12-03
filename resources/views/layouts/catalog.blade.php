@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Catalog') — {{ config('app.name', 'Decak Handmade') }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/Untitled46_20261017121445.png') }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/decak-logo.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -203,7 +203,7 @@
         <div class="mx-auto max-w-6xl">
             <div class="grid grid-cols-1 gap-10 border-b border-[#3D342D] pb-14 md:grid-cols-12">
                 {{-- Brand --}}
-                <div class="md:col-span-5">
+                <div class="md:col-span-4">
                     <h2 class="mb-3 text-xl font-bold text-white tracking-tight" style="font-family: 'Plus Jakarta Sans', sans-serif;">
                         Decak Handmade
                     </h2>
@@ -212,70 +212,43 @@
                     </p>
                 </div>
 
-                {{-- Navigation --}}
-                <nav aria-label="Footer navigation" class="md:col-span-2">
-                    <h3 class="mb-4 text-xs font-semibold tracking-wider text-white">Navigation</h3>
-                    <ul class="space-y-3 text-xs">
-                        <li>
-                            <a href="{{ route('home') }}" class="text-[#A89F96] transition-colors hover:text-white">
-                                Home
+                {{-- Visit Us --}}
+                <div class="md:col-span-5">
+                    <h3 class="mb-4 text-xs font-semibold tracking-wider text-white">Visit Us</h3>
+                    <div class="space-y-2.5 text-xs leading-relaxed text-[#A89F96]">
+                        <p>
+                            <a href="https://maps.google.com/?q=Jl.+Bendul+Merisi+Airdas+No.64C,+Wonocolo,+Surabaya+60239" target="_blank" rel="noreferrer" class="transition-colors hover:text-white">
+                                Jl. Bendul Merisi Airdas No.64C, Bendul Merisi,<br>
+                                Kec. Wonocolo, Surabaya, Jawa Timur 60239
                             </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('catalog.index') }}" class="text-[#A89F96] transition-colors hover:text-white">
-                                Catalog
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('story.index') }}" class="text-[#A89F96] transition-colors hover:text-white">
-                                Our Story
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('home') }}#testimonial" class="text-[#A89F96] transition-colors hover:text-white">
-                                Testimonials
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-
-                {{-- Help --}}
-                <nav aria-label="Help" class="md:col-span-2">
-                    <h3 class="mb-4 text-xs font-semibold tracking-wider text-white">Help</h3>
-                    <ul class="space-y-3 text-xs">
-                        <li>
-                            <a href="#faq" class="text-[#A89F96] transition-colors hover:text-white">
-                                FAQ
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#how-to-order" class="text-[#A89F96] transition-colors hover:text-white">
-                                How to Order
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#returns" class="text-[#A89F96] transition-colors hover:text-white">
-                                Returns
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
+                        </p>
+                        <p class="text-[#8C837A]">
+                            Tue–Fri: 10.00–18.00 WIB · Sat–Sun: 10.00–17.00 WIB
+                        </p>
+                    </div>
+                </div>
 
                 {{-- Contact Us --}}
                 <div class="md:col-span-3">
                     <h3 class="mb-4 text-xs font-semibold tracking-wider text-white">Contact Us</h3>
                     <ul class="space-y-3 text-xs text-[#A89F96]">
                         <li>
-                            <a href="https://www.instagram.com/decak_handmades?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" class="transition-colors hover:text-white">
-                                @decak.handmade
+                            <a href="https://www.instagram.com/decak_handmades?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 transition-colors hover:text-white">
+                                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#2A231E]">
+                                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                                    </svg>
+                                </span>
+                                <span>@decak.handmade</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ $footerWhatsapp }}" target="_blank" rel="noreferrer" class="transition-colors hover:text-white">
-                                WhatsApp customer service
+                            <a href="https://wa.me/6281249674867" target="_blank" rel="noreferrer" class="transition-colors hover:text-white">
+                                WhatsApp Customer Service
                             </a>
                         </li>
-                        <li>WhatsApp number coming soon</li>
                     </ul>
                 </div>
             </div>
@@ -283,17 +256,6 @@
             {{-- Bottom bar --}}
             <div class="flex flex-col items-center justify-between gap-4 pt-8 text-[11px] text-[#8C837A] sm:flex-row">
                 <p>&copy; {{ date('Y') }} Decak Handmade. All rights reserved.</p>
-
-                <div class="flex items-center gap-2.5">
-                    <a href="https://www.instagram.com/decak_handmades?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" aria-label="Instagram Decak Handmade"
-                       class="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#2A231E] transition-colors hover:bg-[#E5E0D8]">
-                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                        </svg>
-                    </a>
-                </div>
             </div>
         </div>
     </footer>

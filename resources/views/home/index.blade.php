@@ -367,7 +367,7 @@
 
 @push('floating')
     {{-- ── Floating WhatsApp chat widget with pulse animation ── --}}
-    <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" aria-label="Contact Us via WhatsApp"
+    <a href="https://wa.me/6281249674867" target="_blank" rel="noopener" aria-label="Contact Us via WhatsApp"
        class="group fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5">
         {{-- Tooltip label --}}
         <span class="pointer-events-none opacity-0 translate-x-2 rounded-lg bg-[#241F1E] px-3.5 py-1.5 text-xs font-medium text-white shadow-lg transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">

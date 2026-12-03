@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#F9F6F1">
     <title>Our Story — Decak Handmade</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/decak-logo.jpg') }}">
 
     <script>
         window.__OUR_STORY_CONFIG__ = {
