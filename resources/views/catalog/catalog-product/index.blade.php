@@ -5,8 +5,8 @@
 @section('content')
 
     <div x-data="catalogFilterComponent({
-            selectedCategories: @json($selectedCategories),
-            categoryLabels: @json($categories),
+            selectedCategories: @js($selectedCategories),
+            categoryLabels: @js($categories),
             catalogUrl: '{{ route('catalog.index') }}'
          })"
          @keydown.escape.window="mobileFilterOpen = false"
