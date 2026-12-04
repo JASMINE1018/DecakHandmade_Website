@@ -21,8 +21,9 @@
         <div class="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr] md:px-10 lg:px-16">
 
             {{-- ── Left: Logo ── --}}
-            <a href="{{ route('home') }}" aria-label="Decak Handmade — Home" class="flex w-fit items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B]">
+            <a href="{{ route('home') }}" aria-label="Decak Handmade — Home" class="flex w-fit items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B]">
                 <img src="{{ asset('images/Untitled46_20261017121445.png') }}" alt="Decak Handmade Logo" class="h-12 w-auto object-contain">
+                <span class="text-base font-bold tracking-tight text-[#2B2520] sm:text-lg" style="font-family: 'Plus Jakarta Sans', sans-serif;">Decak Handmade</span>
             </a>
 
             {{-- ── Centre: Nav links (desktop) ── --}}

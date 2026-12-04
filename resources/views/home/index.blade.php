@@ -25,21 +25,16 @@
                 </span>
 
                 <h1 class="mt-6 text-3xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-                    An Aesthetic Touch <span class="italic font-normal">&amp; the Warmth</span> of Handcrafted Pieces for Your Special Moments
+                    Crafted for Comfort, Styled for Home
                 </h1>
 
                 <p class="mt-5 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-                    A collection of exclusive handmade products made with care and love.
+                    We believe every piece of fabric carries a story, and every creation is an opportunity to keep that story alive
                 </p>
 
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <a href="{{ route('catalog.index') }}"
-                       class="inline-flex items-center justify-center rounded-[4px] bg-[#B86B4B] px-6 py-3 text-xs font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#9E583B] hover:shadow-md hover:shadow-[#B86B4B]/20">
-                        View catalog
-                    </a>
-
                     <a href="#our-story"
-                       class="inline-flex items-center justify-center rounded-[4px] border border-[#B86B4B]/50 bg-white/60 px-6 py-3 text-xs font-medium text-[#B86B4B] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B86B4B] hover:bg-white hover:shadow-sm">
+                       class="inline-flex items-center justify-center rounded-[4px] bg-[#B86B4B] px-6 py-3 text-xs font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#9E583B] hover:shadow-md hover:shadow-[#B86B4B]/20">
                         About Decak
                     </a>
                 </div>
@@ -99,11 +94,11 @@
             {{-- Right copy --}}
             <div class="reveal-on-scroll flex flex-col justify-center px-6 py-12 sm:px-10 md:py-16 lg:px-20 xl:px-24">
                 <h2 class="max-w-xl text-3xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-                    Made Wholeheartedly from Selected Materials
+                    Indonesian Heritage, Reimagined for Everyday Living.
                 </h2>
 
                 <p class="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-                    At Decak Handmade, every piece is crafted with precision, creativity, and attention to every detail. We believe that handmade products are more than just items; they are creations that carry a story and meaning.
+                    Decak Handmade bridges traditional Indonesian craftsmanship and modern living through thoughtfully designed, exclusive handmade products, created with a circular approach to textile production
                 </p>
 
                 <div class="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-3">
@@ -232,10 +227,10 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="reveal-on-scroll max-w-2xl">
                 <h2 class="text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
-                    Explore Decak Categories
+                    What We Do
                 </h2>
                 <p class="mt-3 text-sm leading-relaxed text-muted">
-                    Discover handmade pieces that suit your style and needs.
+                    Discover the different ways Decak brings craftsmanship into everyday life.
                 </p>
             </div>
 
@@ -345,20 +340,6 @@
                         <p class="mt-4 text-[10px] text-muted">— Galeri IKM, Surabaya, 2024</p>
                     </div>
                 </article>
-            </div>
-
-            {{-- Slider navigation dots + arrows --}}
-            <div class="mt-8 flex items-center gap-3">
-                <button type="button" aria-label="Previous page" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C16D54] text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#a85942] hover:shadow-md hover:shadow-[#C16D54]/30">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="h-4 w-4">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-                    </svg>
-                </button>
-                <button type="button" aria-label="Next page" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C16D54] text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#a85942] hover:shadow-md hover:shadow-[#C16D54]/30">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="h-4 w-4">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-                    </svg>
-                </button>
             </div>
         </div>
     </section>
