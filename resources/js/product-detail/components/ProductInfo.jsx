@@ -18,7 +18,7 @@ export default function ProductInfo({
     const whatsappMessage = encodeURIComponent(
         `Hello Decak Handmade, I'd like a custom consultation for ${product.name} (${product.sku}).`,
     );
-    const whatsappHref = `https://wa.me/${product.whatsappNumber}?text=${whatsappMessage}`;
+    const whatsappHref = `https://wa.me/6281249674867?text=${whatsappMessage}`;
 
     return (
         <section aria-labelledby="product-title" className="flex flex-col">
