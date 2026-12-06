@@ -11,6 +11,8 @@ class MidtransService
 {
     private string $serverKey;
 
+    private string $signatureServerKey;
+
     private bool $isProduction;
 
     private string $baseUrl;
@@ -19,7 +21,8 @@ class MidtransService
 
     public function __construct()
     {
-        $this->serverKey = config('midtrans.server_key', '');
+        $this->serverKey = (string) config('midtrans.server_key', '');
+        $this->signatureServerKey = (string) config('midtrans.signature_server_key', '') ?: $this->serverKey;
         $this->isProduction = (bool) config('midtrans.is_production', false);
         $this->baseUrl = $this->isProduction
             ? 'https://api.midtrans.com/v2'
@@ -250,11 +253,11 @@ class MidtransService
      */
     public function isValidSignature(string $orderId, string $statusCode, string $grossAmount, string $signatureKey): bool
     {
-        if (empty($this->serverKey)) {
+        if (empty($this->signatureServerKey)) {
             return false;
         }
 
-        $expected = hash('sha512', $orderId.$statusCode.$grossAmount.$this->serverKey);
+        $expected = hash('sha512', $orderId.$statusCode.$grossAmount.$this->signatureServerKey);
 
         return hash_equals($expected, $signatureKey);
     }

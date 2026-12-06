@@ -11,6 +11,16 @@ class MidtransWebhookTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'midtrans.server_key' => 'test-midtrans-server-key',
+            'midtrans.signature_server_key' => '',
+        ]);
+    }
+
     public function test_midtrans_webhook_marks_order_as_paid_automatically(): void
     {
         $customer = Customer::create([
