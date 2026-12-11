@@ -7,6 +7,7 @@ use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use App\Models\Setting;
+use App\Models\Voucher;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -20,25 +21,46 @@ class OrderService
 
     public function create(array $data, Admin $admin): Order
     {
-        $quote = $this->pricing->quote($data['items'] ?? []);
-
-        if ($quote['items'] === []) {
+        if (empty($data['items'])) {
             throw ValidationException::withMessages(['items' => 'Pesanan harus memiliki minimal satu item.']);
         }
 
-        return DB::transaction(function () use ($data, $admin, $quote) {
+        return DB::transaction(function () use ($data, $admin) {
             $customer = $this->resolveCustomer($data);
+            $quote = $this->pricing->quote($data['items'] ?? [], $data['voucher_code'] ?? null, $customer);
+
+            if ($quote['items'] === []) {
+                throw ValidationException::withMessages(['items' => 'Pesanan harus memiliki minimal satu item.']);
+            }
 
             $subtotal = $quote['subtotal'];
+            $voucher = $quote['voucher'];
+            $voucherDiscount = $quote['voucher_discount'];
             $shipping = max(0, (int) ($data['shipping_cost'] ?? 0));
+            $grandTotal = $quote['net_subtotal'] + $shipping;
+
+            if ($voucher) {
+                $lockedVoucher = Voucher::query()->lockForUpdate()->findOrFail($voucher->id);
+                if ($lockedVoucher->usage_limit !== null && $lockedVoucher->used_count >= $lockedVoucher->usage_limit) {
+                    throw ValidationException::withMessages([
+                        'voucher_code' => 'Kuota pemakaian voucher sudah habis.',
+                    ]);
+                }
+                $lockedVoucher->increment('used_count');
+            }
 
             $order = Order::create([
                 'customer_id' => $customer->id,
                 'status' => Order::STATUS_PROCESSING,
                 'source' => 'manual',
                 'subtotal' => $subtotal,
+                'voucher_id' => $voucher?->id,
+                'voucher_code' => $voucher?->code,
+                'product_discount_total' => $quote['product_discount_total'],
+                'voucher_discount_amount' => $voucherDiscount,
+                'discount_total' => $quote['discount_total'],
                 'shipping_cost' => $shipping,
-                'grand_total' => $subtotal + $shipping,
+                'grand_total' => $grandTotal,
                 'customer_note' => $data['customer_note'] ?? null,
                 'admin_note' => $data['admin_note'] ?? null,
                 'created_by' => $admin->id,
@@ -55,9 +77,11 @@ class OrderService
                     'product_id' => $line['product']->id,
                     'product_name' => $line['product']->name,
                     'sku' => $line['product']->sku,
+                    'original_unit_price' => $line['original_unit_price'],
                     'unit_price' => $line['unit_price'],
                     'quantity' => $line['quantity'],
                     'line_total' => $line['line_total'],
+                    'discount_amount' => $line['discount_amount'],
                     'note' => $line['note'],
                 ]);
 
@@ -131,7 +155,7 @@ class OrderService
             if (isset($data['shipping_cost'])) {
                 $shipping = max(0, (int) $data['shipping_cost']);
                 $locked->shipping_cost = $shipping;
-                $locked->grand_total = $locked->subtotal + $shipping;
+                $locked->grand_total = max(0, $locked->subtotal - $locked->voucher_discount_amount) + $shipping;
             }
 
             $locked->save();
@@ -188,6 +212,13 @@ class OrderService
 
             if ($to === Order::STATUS_CANCELLED) {
                 $this->inventory->restoreForOrder($locked, $admin, 'cancel');
+
+                if ($locked->voucher_id) {
+                    Voucher::query()
+                        ->whereKey($locked->voucher_id)
+                        ->where('used_count', '>', 0)
+                        ->decrement('used_count');
+                }
             }
 
             OrderStatusHistory::create([

@@ -52,6 +52,12 @@
                                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
                         </a>
 
+                        @if ($product->hasActiveDiscount())
+                            <span class="absolute left-3 top-3 rounded-full bg-[#c06547] px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs">
+                                {{ $product->discountBadgeLabel() }}
+                            </span>
+                        @endif
+
                         {{-- Wishlist button --}}
                         <button type="button"
                                 @click="toggleWishlist()"
@@ -72,9 +78,20 @@
                                 {{ $product->name }}
                             </h3>
                         </a>
-                        <p class="mt-1 text-sm font-bold text-[#2c2420]">
-                            Rp{{ number_format($product->base_price, 0, ',', '.') }}
-                        </p>
+                        @if ($product->hasActiveDiscount())
+                            <div class="mt-1 flex items-baseline gap-2">
+                                <p class="text-sm font-bold text-[#c06547]">
+                                    Rp{{ number_format($product->discountedBasePrice(), 0, ',', '.') }}
+                                </p>
+                                <p class="text-xs text-[#9c9189] line-through">
+                                    Rp{{ number_format($product->base_price, 0, ',', '.') }}
+                                </p>
+                            </div>
+                        @else
+                            <p class="mt-1 text-sm font-bold text-[#2c2420]">
+                                Rp{{ number_format($product->base_price, 0, ',', '.') }}
+                            </p>
+                        @endif
 
                         <p class="mt-1 text-xs text-[#7a6f68] truncate">
                             {{ $product->category?->name ?? 'Handmade' }}{{ $variantLabel !== '' ? ' · ' . $variantLabel : '' }}

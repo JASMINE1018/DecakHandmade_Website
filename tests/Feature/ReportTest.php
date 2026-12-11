@@ -97,6 +97,49 @@ class ReportTest extends TestCase
         $xlsx->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     }
 
+    public function test_deleting_completed_order_preserves_sales_recap(): void
+    {
+        $completed = $this->createOrder(2, 20000);
+        $this->complete($completed);
+
+        $cancelled = $this->createOrder(1, 5000);
+        app(OrderService::class)->cancel($cancelled, 'customer_request', 'Pelanggan membatalkan pesanan', $this->admin);
+
+        $this->actingAs($this->admin, 'admin')
+            ->delete(route('admin.orders.destroy', $completed))
+            ->assertRedirect(route('admin.orders.index'));
+
+        $this->actingAs($this->admin, 'admin')
+            ->delete(route('admin.orders.destroy', $cancelled))
+            ->assertRedirect(route('admin.orders.index'));
+
+        $this->assertSoftDeleted('orders', ['id' => $completed->id]);
+        $this->assertSoftDeleted('orders', ['id' => $cancelled->id]);
+
+        $today = now('Asia/Jakarta')->toDateString();
+        $reports = app(SalesReportService::class);
+
+        $summary = $reports->summary($today, $today);
+        $this->assertSame(200000, $summary['revenue']);
+        $this->assertSame(1, $summary['orders']);
+        $this->assertSame(2, $summary['units']);
+        $this->assertSame(200000, $summary['average']);
+
+        $daily = $reports->daily($today, $today)->firstWhere('date', $today);
+        $this->assertSame(200000, $daily['revenue']);
+        $this->assertSame(1, $daily['orders']);
+        $this->assertSame(2, $daily['units']);
+
+        $topProduct = $reports->topProducts($today, $today)->first();
+        $this->assertNotNull($topProduct);
+        $this->assertSame(2, (int) $topProduct->units);
+        $this->assertSame(200000, (int) $topProduct->revenue);
+
+        $dashboard = $reports->dashboard();
+        $this->assertSame(200000, $dashboard['today']['revenue']);
+        $this->assertCount(0, $dashboard['latest_orders']);
+    }
+
     private function createOrder(int $quantity, int $shipping): Order
     {
         return app(OrderService::class)->create([

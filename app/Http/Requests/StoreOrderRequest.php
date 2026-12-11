@@ -31,6 +31,7 @@ class StoreOrderRequest extends FormRequest
             'items.*.customizations.*.value' => ['nullable', 'string', 'max:200'],
 
             'shipping_cost' => ['nullable', 'integer', 'min:0', 'max:100000000'],
+            'voucher_code' => ['nullable', 'string', 'max:50'],
             'customer_note' => ['nullable', 'string', 'max:500'],
             'admin_note' => ['nullable', 'string', 'max:500'],
         ];

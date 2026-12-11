@@ -25,6 +25,7 @@ class CheckoutRequest extends FormRequest
             'subdistrict' => ['nullable', 'string', 'max:100'],
             'postal_code' => ['required', 'digits:5'],
             'payment_method' => ['required', 'in:bank,ewallet'],
+            'voucher_code' => ['nullable', 'string', 'max:50'],
             'customer_note' => ['nullable', 'string', 'max:300'],
             'save_as_primary' => ['nullable', 'boolean'],
         ];

@@ -119,11 +119,73 @@
                         <textarea name="description" rows="4" class="w-full rounded-lg border border-line px-3 py-2 text-sm">{{ old('description', $product->description) }}</textarea>
                     </div>
 
-                    <label class="flex items-center gap-2 text-sm text-ink">
+                    <label class="flex items-center gap-2 text-sm text-ink sm:col-span-2">
                         <input type="hidden" name="is_active" value="0">
                         <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active ?? true)) class="rounded border-line text-brand-600">
                         Produk aktif
                     </label>
+                </div>
+
+                <div class="mt-5 border-t border-line pt-4"
+                     x-data="{
+                         discountType: '{{ old('discount_type', $product->discount_type ?? '') }}',
+                         discountValue: {{ (int) old('discount_value', $product->discount_value ?? 0) }},
+                         discountMax: {{ (int) old('discount_max_amount', $product->discount_max_amount ?? 0) }}
+                     }">
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-semibold text-ink">Diskon Produk (Opsional)</h3>
+                            <p class="text-xs text-muted">Memotong harga dasar produk saja. Variasi dan personalisasi tetap harga normal.</p>
+                        </div>
+                        @if ($product->exists && $product->hasActiveDiscount())
+                            <span class="admin-badge admin-badge-success">Aktif: {{ $product->discountBadgeLabel() }} → {{ rupiah($product->discountedBasePrice()) }}</span>
+                        @endif
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label class="mb-1 block text-xs font-medium text-ink">Tipe diskon</label>
+                            <select name="discount_type" x-model="discountType" class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                                <option value="">Tidak ada diskon</option>
+                                <option value="percent">Persentase (%)</option>
+                                <option value="fixed">Nominal Tetap (Rp)</option>
+                            </select>
+                        </div>
+
+                        <div x-show="discountType !== ''" x-cloak>
+                            <label class="mb-1 block text-xs font-medium text-ink" x-text="discountType === 'percent' ? 'Nilai diskon (%)' : 'Nilai diskon (Rp)'"></label>
+                            <input name="discount_value" type="number" min="1" :max="discountType === 'percent' ? 100 : 2000000000"
+                                   value="{{ old('discount_value', $product->discount_value) }}"
+                                   :disabled="discountType === ''"
+                                   class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                        </div>
+
+                        <div x-show="discountType === 'percent'" x-cloak>
+                            <label class="mb-1 block text-xs font-medium text-ink">Maksimal potongan (Rp, opsional)</label>
+                            <input name="discount_max_amount" type="number" min="1" max="2000000000"
+                                   value="{{ old('discount_max_amount', $product->discount_max_amount) }}"
+                                   :disabled="discountType !== 'percent'"
+                                   placeholder="Kosongkan jika tanpa batas"
+                                   class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                        </div>
+
+                        <div x-show="discountType !== ''" x-cloak class="grid grid-cols-2 gap-3 sm:col-span-2">
+                            <div>
+                                <label class="mb-1 block text-xs font-medium text-ink">Mulai berlaku (opsional)</label>
+                                <input name="discount_starts_at" type="datetime-local"
+                                       value="{{ old('discount_starts_at', $product->discount_starts_at?->timezone('Asia/Jakarta')->format('Y-m-d\TH:i')) }}"
+                                       :disabled="discountType === ''"
+                                       class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="mb-1 block text-xs font-medium text-ink">Berakhir pada (opsional)</label>
+                                <input name="discount_ends_at" type="datetime-local"
+                                       value="{{ old('discount_ends_at', $product->discount_ends_at?->timezone('Asia/Jakarta')->format('Y-m-d\TH:i')) }}"
+                                       :disabled="discountType === ''"
+                                       class="w-full rounded-lg border border-line px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="mt-5 border-t border-line pt-4">

@@ -7,8 +7,10 @@ use App\Http\Requests\User\CheckoutRequest;
 use App\Models\Customer;
 use App\Services\CartService;
 use App\Services\CheckoutService;
+use App\Services\PricingService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -50,6 +52,28 @@ class CheckoutController extends Controller
         return view('dashboard-user.checkout', compact('customer', 'addresses', 'primaryAddress', 'cart'));
     }
 
+    public function previewVoucher(Request $request, PricingService $pricing): JsonResponse
+    {
+        $data = $request->validate([
+            'voucher_code' => ['required', 'string', 'max:50'],
+        ]);
+
+        $rawItems = $this->cart->rawItems();
+        if ($rawItems === []) {
+            return response()->json(['message' => 'Keranjang belanja Anda masih kosong.'], 422);
+        }
+
+        $quote = $pricing->quote($rawItems, $data['voucher_code'], $this->getCustomer());
+
+        return response()->json([
+            'voucher_code' => $quote['voucher']?->code,
+            'voucher_name' => $quote['voucher']?->name,
+            'subtotal' => $quote['subtotal'],
+            'voucher_discount' => $quote['voucher_discount'],
+            'net_subtotal' => $quote['net_subtotal'],
+        ]);
+    }
+
     public function store(CheckoutRequest $request): JsonResponse
     {
         $customer = $this->getCustomer();
@@ -65,6 +89,7 @@ class CheckoutController extends Controller
             'payment_va_number' => $order->payment_va_number ?? config('midtrans.manual_bank.account_number', '1234567890'),
             'payment_holder' => config('midtrans.manual_bank.account_holder', 'Decak Handmade'),
             'payment_qris_url' => $order->payment_qris_url,
+            'is_static_qris' => $order->isStaticQris(),
             'orders_url' => route('user.orders'),
         ], 201);
     }

@@ -32,6 +32,7 @@ class CartService
             return [
                 'items' => [],
                 'subtotal' => 0,
+                'eligible_subtotal' => 0,
                 'total_quantity' => 0,
                 'count' => 0,
             ];
@@ -80,8 +81,10 @@ class CartService
                 'note' => $line['note'],
                 'quantity' => $quantity,
                 'max_stock' => $product->stock,
+                'original_unit_price' => $line['original_unit_price'],
                 'unit_price' => $unitPrice,
                 'line_total' => $lineTotal,
+                'has_discount' => $line['discount_amount'] > 0,
             ];
         }
 
@@ -90,11 +93,16 @@ class CartService
         }
 
         $subtotal = array_sum(array_column($items, 'line_total'));
+        $eligibleSubtotal = array_sum(array_map(
+            fn (array $item) => $item['has_discount'] ? 0 : $item['line_total'],
+            $items
+        ));
         $totalQuantity = array_sum(array_column($items, 'quantity'));
 
         return [
             'items' => $items,
             'subtotal' => $subtotal,
+            'eligible_subtotal' => $eligibleSubtotal,
             'total_quantity' => $totalQuantity,
             'count' => count($items),
         ];

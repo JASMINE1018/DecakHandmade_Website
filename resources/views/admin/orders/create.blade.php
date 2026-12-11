@@ -9,7 +9,7 @@
             'id' => $product->id,
             'name' => $product->name,
             'sku' => $product->sku,
-            'base_price' => $product->base_price,
+            'base_price' => $product->discountedBasePrice(),
             'stock' => $product->stock,
             'variants' => $product->variants->map(fn ($variant) => [
                 'id' => $variant->id,
@@ -161,6 +161,11 @@
                 <h2 class="text-sm font-semibold text-ink">Ringkasan</h2>
 
                 <div class="mt-4 space-y-3 text-sm">
+                    <div>
+                        <label class="mb-1 block text-xs font-medium text-muted">Kode voucher (opsional)</label>
+                        <input name="voucher_code" value="{{ old('voucher_code') }}" maxlength="50" placeholder="contoh: DECAK10" class="admin-input font-mono uppercase">
+                    </div>
+
                     <div>
                         <label class="mb-1 block text-xs font-medium text-muted">Ongkos kirim</label>
                         <input name="shipping_cost" type="number" min="0" value="{{ old('shipping_cost', 0) }}" class="admin-input">

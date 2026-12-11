@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Order;
+use App\Services\CheckoutService;
 use App\Services\MidtransService;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
@@ -83,19 +84,11 @@ class OrderController extends Controller
                 }
             }
 
-            // Generate QRIS live jika metode ewallet tapi QRIS URL belum tersedia
+            // Generate QRIS (static atau Midtrans) jika metode ewallet tapi QRIS URL belum tersedia
             if ($paymentMethod === 'ewallet' && empty($paymentQrisUrl) && in_array($order->status, [Order::STATUS_PROCESSING, 'pending'], true) && ! $order->isPaid()) {
-                if ($this->midtransService->isConfigured()) {
-                    $paymentRes = $this->midtransService->chargeQris($order);
-                    if (! empty($paymentRes['qris_url'])) {
-                        $paymentQrisUrl = $paymentRes['qris_url'];
-                        $order->update([
-                            'payment_qris_url' => $paymentQrisUrl,
-                            'payment_status' => $paymentRes['status'] ?? $order->payment_status,
-                            'payment_raw_response' => $paymentRes['raw'] ?? null,
-                        ]);
-                    }
-                }
+                app(CheckoutService::class)->assignQrisPayment($order);
+                $order->refresh();
+                $paymentQrisUrl = $order->payment_qris_url;
             }
 
             return [
@@ -116,6 +109,7 @@ class OrderController extends Controller
                 'paymentVaNumber' => $paymentVaNumber,
                 'paymentHolder' => $paymentHolder,
                 'paymentQrisUrl' => $paymentQrisUrl,
+                'isStaticQris' => $order->isStaticQris(),
                 'items' => $order->items->map(function ($item) {
                     return [
                         'title' => $item->product_name,

@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Order extends Model
 {
+    use SoftDeletes;
+
     public const STATUS_PROCESSING = 'processing';
 
     public const STATUS_SHIPPED = 'shipped';
@@ -29,6 +32,11 @@ class Order extends Model
         'status',
         'source',
         'subtotal',
+        'voucher_id',
+        'voucher_code',
+        'product_discount_total',
+        'voucher_discount_amount',
+        'discount_total',
         'shipping_cost',
         'courier',
         'tracking_number',
@@ -49,11 +57,19 @@ class Order extends Model
     {
         return [
             'subtotal' => 'integer',
+            'product_discount_total' => 'integer',
+            'voucher_discount_amount' => 'integer',
+            'discount_total' => 'integer',
             'shipping_cost' => 'integer',
             'grand_total' => 'integer',
             'completed_at' => 'datetime',
             'payment_raw_response' => 'array',
         ];
+    }
+
+    public function voucher(): BelongsTo
+    {
+        return $this->belongsTo(Voucher::class);
     }
 
     public function getRouteKeyName(): string
@@ -116,6 +132,11 @@ class Order extends Model
     public function isPaid(): bool
     {
         return in_array(strtolower((string) $this->payment_status), ['settlement', 'paid', 'capture'], true);
+    }
+
+    public function isStaticQris(): bool
+    {
+        return in_array($this->payment_raw_response['mode'] ?? '', ['static_qris', 'static_qris_fallback'], true);
     }
 
     public function isFinal(): bool

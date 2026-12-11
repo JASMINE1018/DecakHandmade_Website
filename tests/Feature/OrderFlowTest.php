@@ -245,8 +245,9 @@ class OrderFlowTest extends TestCase
             ->assertRedirect(route('admin.orders.index'))
             ->assertSessionHas('success');
 
-        $this->assertDatabaseMissing('orders', ['id' => $order->id]);
-        $this->assertDatabaseMissing('order_items', ['order_id' => $order->id]);
+        $this->assertSoftDeleted('orders', ['id' => $order->id]);
+        $this->assertNull(Order::find($order->id));
+        $this->assertDatabaseHas('order_items', ['order_id' => $order->id]);
         $this->assertDatabaseMissing('order_status_histories', ['order_id' => $order->id]);
     }
 

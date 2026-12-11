@@ -16,9 +16,14 @@
         subdistrict: @js($primaryAddress?->subdistrict ?? ''),
         postal_code: @js($primaryAddress?->postal_code ?? ''),
         payment_method: 'bank',
+        voucher_code: '',
         customer_note: '',
         save_as_primary: {{ $primaryAddress ? 'false' : 'true' }},
     },
+    voucherInput: '',
+    voucherLoading: false,
+    voucherError: null,
+    appliedVoucher: null,
     errors: {},
     generalError: null,
     isSubmitting: false,
@@ -74,11 +79,55 @@
     get subtotal() {
         return this.cart.subtotal || 0;
     },
+    get voucherDiscount() {
+        return this.appliedVoucher ? (this.appliedVoucher.voucher_discount || 0) : 0;
+    },
+    get finalTotal() {
+        return Math.max(0, this.subtotal - this.voucherDiscount);
+    },
     get totalItemsCount() {
         return this.cart.total_quantity || 0;
     },
     formatRupiah(num) {
         return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    },
+    async applyVoucher() {
+        this.voucherError = null;
+        const code = (this.voucherInput || '').trim().toUpperCase();
+        if (!code) {
+            this.voucherError = 'Masukkan kode voucher terlebih dahulu.';
+            return;
+        }
+        this.voucherLoading = true;
+        try {
+            const res = await fetch('{{ route('user.checkout.voucher-preview') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': this.csrf,
+                },
+                body: JSON.stringify({ voucher_code: code }),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                this.voucherError = data.errors?.voucher_code?.[0] || data.message || 'Kode voucher tidak valid.';
+                return;
+            }
+            this.appliedVoucher = data;
+            this.form.voucher_code = data.voucher_code;
+            this.voucherInput = data.voucher_code;
+        } catch (_) {
+            this.voucherError = 'Gagal memeriksa kode voucher. Coba lagi.';
+        } finally {
+            this.voucherLoading = false;
+        }
+    },
+    removeVoucher() {
+        this.appliedVoucher = null;
+        this.form.voucher_code = '';
+        this.voucherInput = '';
+        this.voucherError = null;
     },
     async submitOrder() {
         this.errors = {};
@@ -106,8 +155,10 @@
             }
             this.createdOrder = data;
             this.orderSuccess = true;
-            if (data.payment_method === 'ewallet') {
+            if (data.payment_method === 'ewallet' && !data.is_static_qris) {
                 this.startTimer();
+            } else {
+                this.isExpired = false;
             }
             window.dispatchEvent(new CustomEvent('cart-updated', { detail: { items: [], subtotal: 0, total_quantity: 0, count: 0 } }));
         } catch (_) {
@@ -294,16 +345,45 @@
 
                 <div class="h-px bg-[#e5dfd8]"></div>
 
+                <!-- Voucher Input -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold text-[#5e5449]">Promo / Voucher Code</label>
+                    <div class="flex gap-2">
+                        <input type="text" x-model="voucherInput" :disabled="Boolean(appliedVoucher)"
+                            placeholder="e.g. DECAK10"
+                            class="flex-1 px-3 py-2 rounded-lg border border-[#e0ddd8] bg-white text-xs font-mono uppercase text-[#2c2420] focus:border-[#c06547] outline-none disabled:bg-[#f5eee6]">
+                        <button type="button" x-show="!appliedVoucher" @click="applyVoucher" :disabled="voucherLoading"
+                            class="px-3.5 py-2 rounded-lg bg-[#2c2420] text-white text-xs font-semibold hover:bg-black transition-colors disabled:opacity-50 cursor-pointer">
+                            <span x-show="!voucherLoading">Apply</span>
+                            <span x-show="voucherLoading">...</span>
+                        </button>
+                        <button type="button" x-show="appliedVoucher" x-cloak @click="removeVoucher"
+                            class="px-3.5 py-2 rounded-lg border border-[#d3c9c1] bg-white text-xs font-semibold text-[#b93826] hover:bg-[#fdf3ee] transition-colors cursor-pointer">
+                            Remove
+                        </button>
+                    </div>
+                    <p x-show="voucherError || errors.voucher_code" x-cloak class="text-xs text-[#b93826]" x-text="voucherError || errors.voucher_code?.[0]"></p>
+                    <p x-show="appliedVoucher" x-cloak class="text-xs text-emerald-700 font-medium">
+                        Voucher <span class="font-mono font-bold" x-text="appliedVoucher?.voucher_code"></span> applied!
+                    </p>
+                </div>
+
+                <div class="h-px bg-[#e5dfd8]"></div>
+
                 <!-- Price Calculations (Shipping hidden for now) -->
                 <div class="space-y-2.5 text-sm">
                     <div class="flex items-center justify-between">
                         <span class="text-[#7a6f68]">Subtotal (<span x-text="totalItemsCount"></span> items)</span>
                         <span class="font-medium text-[#2c2420]" x-text="formatRupiah(subtotal)"></span>
                     </div>
+                    <div x-show="voucherDiscount > 0" x-cloak class="flex items-center justify-between text-emerald-700">
+                        <span>Voucher (<span class="font-mono" x-text="appliedVoucher?.voucher_code"></span>)</span>
+                        <span class="font-medium" x-text="'-' + formatRupiah(voucherDiscount)"></span>
+                    </div>
                     <div class="h-px bg-[#e5dfd8] my-2"></div>
                     <div class="flex items-center justify-between text-base font-bold text-[#2c2420]">
                         <span>Total</span>
-                        <span class="text-[#c06547]" x-text="formatRupiah(subtotal)"></span>
+                        <span class="text-[#c06547]" x-text="formatRupiah(finalTotal)"></span>
                     </div>
                 </div>
 
@@ -371,11 +451,11 @@
                 <template x-if="createdOrder?.payment_method === 'ewallet'">
                     <div class="mt-5 flex flex-col items-center text-center space-y-3">
                         <div class="flex items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4ebe1] text-[#7a4836] text-xs font-semibold">
-                                Scan QRIS
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4ebe1] text-[#7a4836] text-xs font-semibold"
+                                x-text="createdOrder?.is_static_qris ? 'Scan QRIS Statis' : 'Scan QRIS'">
                             </span>
-                            <!-- Countdown Badge -->
-                            <template x-if="!isExpired">
+                            <!-- Countdown Badge (Midtrans dinamis saja) -->
+                            <template x-if="!createdOrder?.is_static_qris && !isExpired">
                                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#fdf3ee] text-[#b93826] text-xs font-semibold animate-pulse">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -383,7 +463,7 @@
                                     <span x-text="timerDisplay"></span>
                                 </span>
                             </template>
-                            <template x-if="isExpired">
+                            <template x-if="!createdOrder?.is_static_qris && isExpired">
                                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-xs font-semibold">
                                     Expired
                                 </span>
@@ -412,7 +492,10 @@
                             </template>
                         </div>
 
-                        <p class="text-xs text-[#5e5449] max-w-xs leading-relaxed" x-show="!isExpired">
+                        <p class="text-xs text-[#5e5449] max-w-xs leading-relaxed" x-show="createdOrder?.is_static_qris" x-cloak>
+                            Scan kode QRIS di atas dan transfer sesuai nominal <strong x-text="formatRupiah(createdOrder?.grand_total)"></strong>. Pembayaran akan dikonfirmasi oleh admin.
+                        </p>
+                        <p class="text-xs text-[#5e5449] max-w-xs leading-relaxed" x-show="!createdOrder?.is_static_qris && !isExpired">
                             Buka aplikasi BCA Mobile, GoPay, OVO, ShopeePay, DANA, atau mobile banking Anda dan pindai kode QR di atas (berlaku 5 menit).
                         </p>
                     </div>

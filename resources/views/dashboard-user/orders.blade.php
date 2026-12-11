@@ -258,7 +258,7 @@
                 <template x-if="currentPayment?.paymentMethod === 'ewallet'">
                     <div class="mt-6 flex flex-col items-center text-center space-y-4">
                         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4ebe1] text-[#7a4836] text-xs font-semibold">
-                            <span>Scan QRIS</span>
+                            <span x-text="currentPayment?.isStaticQris ? 'Scan QRIS Statis (Konfirmasi Manual)' : 'Scan QRIS'"></span>
                         </div>
 
                         <!-- QR Code Container -->

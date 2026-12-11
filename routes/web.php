@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StockAdjustmentController;
 use App\Http\Controllers\Admin\VariantController;
+use App\Http\Controllers\Admin\VoucherController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\Catalog\CatalogController;
 use App\Http\Controllers\Catalog\DetailCatalogController;
@@ -101,6 +102,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
 
         Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('vouchers', VoucherController::class)->except(['show']);
 
         Route::resource('orders', OrderController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
         Route::patch('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status.update');
@@ -179,6 +181,7 @@ Route::prefix('user')->name('user.')->group(function () {
         // Cart & Checkout
         Route::get('/cart', [UserCheckoutController::class, 'cart'])->name('cart');
         Route::get('/checkout', [UserCheckoutController::class, 'index'])->name('checkout');
+        Route::post('/checkout/voucher-preview', [UserCheckoutController::class, 'previewVoucher'])->name('checkout.voucher-preview');
         Route::post('/checkout', [UserCheckoutController::class, 'store'])->name('checkout.store');
     });
 });

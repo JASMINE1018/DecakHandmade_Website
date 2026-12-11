@@ -54,7 +54,14 @@
                                             <p class="mt-1 text-xs text-slate-400">Catatan: {{ $item->note }}</p>
                                         @endif
                                     </td>
-                                    <td class="text-slate-600">{{ rupiah($item->unit_price) }}</td>
+                                    <td class="text-slate-600">
+                                        @if ($item->discount_amount > 0 && $item->original_unit_price > $item->unit_price)
+                                            <span>{{ rupiah($item->unit_price) }}</span>
+                                            <span class="block text-xs text-muted line-through">{{ rupiah($item->original_unit_price) }}</span>
+                                        @else
+                                            {{ rupiah($item->unit_price) }}
+                                        @endif
+                                    </td>
                                     <td class="text-slate-600">{{ $item->quantity }}</td>
                                     <td class="text-right font-medium text-ink">{{ rupiah($item->line_total) }}</td>
                                 </tr>
@@ -68,6 +75,18 @@
                         <span>Subtotal produk</span>
                         <span>{{ rupiah($order->subtotal) }}</span>
                     </div>
+                    @if ($order->product_discount_total > 0)
+                        <div class="flex justify-between text-xs text-emerald-700">
+                            <span>Hemat dari diskon produk</span>
+                            <span>-{{ rupiah($order->product_discount_total) }}</span>
+                        </div>
+                    @endif
+                    @if ($order->voucher_discount_amount > 0)
+                        <div class="flex justify-between text-emerald-700">
+                            <span>Voucher ({{ $order->voucher_code }})</span>
+                            <span>-{{ rupiah($order->voucher_discount_amount) }}</span>
+                        </div>
+                    @endif
                     <div class="flex justify-between text-slate-600">
                         <span>Ongkos kirim</span>
                         <span>{{ rupiah($order->shipping_cost) }}</span>

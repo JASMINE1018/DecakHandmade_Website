@@ -25,6 +25,7 @@
                 $links = [
                     ['route' => 'admin.dashboard', 'label' => 'Dashboard', 'active' => 'admin.dashboard', 'icon' => 'dashboard'],
                     ['route' => 'admin.products.index', 'label' => 'Produk', 'active' => 'admin.products.*', 'icon' => 'products'],
+                    ['route' => 'admin.vouchers.index', 'label' => 'Voucher Promo', 'active' => 'admin.vouchers.*', 'icon' => 'categories'],
                     ['route' => 'admin.orders.index', 'label' => 'Pesanan Masuk', 'active' => 'admin.orders.*', 'icon' => 'orders'],
                     ['route' => 'admin.reports.sales.index', 'label' => 'Rekap Penjualan', 'active' => 'admin.reports.*', 'icon' => 'reports'],
                 ];

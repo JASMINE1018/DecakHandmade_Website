@@ -161,12 +161,24 @@
                                     <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}"
                                          class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                                 </a>
+                                @if (! empty($product['discount_badge']))
+                                    <span class="absolute left-3 top-3 rounded-full bg-[#c06547] px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs">
+                                        {{ $product['discount_badge'] }}
+                                    </span>
+                                @endif
                             </div>
 
                             <div class="mt-4 flex flex-1 flex-col justify-between px-0.5">
                                 <div>
                                     <h3 class="line-clamp-2 text-xs font-semibold leading-snug text-ink transition-colors group-hover:text-[#B86B4B]">{{ $product['name'] }}</h3>
-                                    <p class="mt-2 text-xs font-semibold text-brand-600">{{ is_numeric($product['price']) ? 'Rp'.number_format($product['price'], 0, ',', '.') : $product['price'] }}</p>
+                                    @if (! empty($product['has_discount']) && ! empty($product['original_price']))
+                                        <div class="mt-2 flex items-baseline gap-2">
+                                            <p class="text-xs font-semibold text-[#c06547]">{{ is_numeric($product['price']) ? 'Rp'.number_format($product['price'], 0, ',', '.') : $product['price'] }}</p>
+                                            <p class="text-[11px] text-[#9c9189] line-through">{{ $product['original_price'] }}</p>
+                                        </div>
+                                    @else
+                                        <p class="mt-2 text-xs font-semibold text-brand-600">{{ is_numeric($product['price']) ? 'Rp'.number_format($product['price'], 0, ',', '.') : $product['price'] }}</p>
+                                    @endif
                                 </div>
 
                                 <a href="{{ $product['url'] }}"

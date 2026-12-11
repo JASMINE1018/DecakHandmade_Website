@@ -6,6 +6,7 @@ use App\Models\Admin;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Setting;
+use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -18,6 +19,8 @@ class ProductService
 
     public function create(array $data, Admin $admin): Product
     {
+        $discount = $this->extractDiscount($data);
+
         $product = Product::create([
             'category_id' => $data['category_id'],
             'name' => $data['name'],
@@ -25,6 +28,7 @@ class ProductService
             'sku' => $data['sku'],
             'description' => $data['description'] ?? null,
             'base_price' => (int) $data['base_price'],
+            ...$discount,
             'stock' => 0,
             'min_stock' => isset($data['min_stock']) && $data['min_stock'] !== '' ? (int) $data['min_stock'] : (int) Setting::get('low_stock_threshold', 3),
             'is_active' => (bool) ($data['is_active'] ?? true),
@@ -48,7 +52,8 @@ class ProductService
             ]);
         }
 
-        $before = $product->only(['name', 'sku', 'base_price', 'min_stock', 'is_active', 'category_id']);
+        $before = $product->only(['name', 'sku', 'base_price', 'discount_type', 'discount_value', 'discount_max_amount', 'min_stock', 'is_active', 'category_id']);
+        $discount = $this->extractDiscount($data);
 
         $product->fill([
             'category_id' => $data['category_id'],
@@ -56,6 +61,7 @@ class ProductService
             'sku' => $data['sku'],
             'description' => $data['description'] ?? null,
             'base_price' => (int) $data['base_price'],
+            ...$discount,
             'min_stock' => (int) ($data['min_stock'] ?? 0),
             'is_active' => (bool) ($data['is_active'] ?? true),
         ]);
@@ -88,6 +94,33 @@ class ProductService
         $product->delete();
 
         $this->audit->record('product.archived', $product, $before, ['deleted_at' => now()], $admin);
+    }
+
+    private function extractDiscount(array $data): array
+    {
+        $type = $data['discount_type'] ?? null;
+
+        if (! in_array($type, ['percent', 'fixed'], true)) {
+            return [
+                'discount_type' => null,
+                'discount_value' => null,
+                'discount_max_amount' => null,
+                'discount_starts_at' => null,
+                'discount_ends_at' => null,
+            ];
+        }
+
+        return [
+            'discount_type' => $type,
+            'discount_value' => isset($data['discount_value']) ? (int) $data['discount_value'] : null,
+            'discount_max_amount' => $type === 'percent' && ! empty($data['discount_max_amount']) ? (int) $data['discount_max_amount'] : null,
+            'discount_starts_at' => ! empty($data['discount_starts_at'])
+                ? Carbon::parse($data['discount_starts_at'], 'Asia/Jakarta')->utc()
+                : null,
+            'discount_ends_at' => ! empty($data['discount_ends_at'])
+                ? Carbon::parse($data['discount_ends_at'], 'Asia/Jakarta')->utc()
+                : null,
+        ];
     }
 
     private function uniqueSlug(string $name, ?int $ignoreId = null): string

@@ -23,9 +23,9 @@ class SalesReportService
     {
         [$from, $to] = $this->bounds($start, $end);
 
-        $orders = Order::query()->completed()->whereBetween('completed_at', [$from, $to]);
+        $orders = Order::withTrashed()->completed()->whereBetween('completed_at', [$from, $to]);
 
-        $revenue = (int) (clone $orders)->sum('subtotal');
+        $revenue = (int) (clone $orders)->sum(DB::raw('subtotal - voucher_discount_amount'));
         $count = (int) (clone $orders)->count();
 
         $units = (int) OrderItem::query()
@@ -59,10 +59,10 @@ class SalesReportService
     {
         [$from, $to] = $this->bounds($start, $end);
 
-        $rows = Order::query()
+        $rows = Order::withTrashed()
             ->completed()
             ->whereBetween('completed_at', [$from, $to])
-            ->selectRaw("DATE(CONVERT_TZ(completed_at, '+00:00', '+07:00')) as day, SUM(subtotal) as revenue, COUNT(*) as orders")
+            ->selectRaw("DATE(CONVERT_TZ(completed_at, '+00:00', '+07:00')) as day, SUM(subtotal - voucher_discount_amount) as revenue, COUNT(*) as orders")
             ->groupBy('day')
             ->orderBy('day')
             ->get()
@@ -121,7 +121,7 @@ class SalesReportService
         $weekStart = now('Asia/Jakarta')->subDays(6)->toDateString();
         [$from, $to] = $this->bounds($today, $today);
 
-        $newOrders = Order::query()
+        $newOrders = Order::withTrashed()
             ->whereBetween('created_at', [$from, $to])
             ->where('status', '<>', Order::STATUS_CANCELLED)
             ->count();

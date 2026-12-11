@@ -13,18 +13,22 @@ class OrderItem extends Model
         'product_id',
         'product_name',
         'sku',
+        'original_unit_price',
         'unit_price',
         'quantity',
         'line_total',
+        'discount_amount',
         'note',
     ];
 
     protected function casts(): array
     {
         return [
+            'original_unit_price' => 'integer',
             'unit_price' => 'integer',
             'quantity' => 'integer',
             'line_total' => 'integer',
+            'discount_amount' => 'integer',
         ];
     }
 

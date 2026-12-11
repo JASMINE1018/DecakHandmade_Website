@@ -106,11 +106,16 @@ class HomeController extends Controller
 
         $cards = $products->map(function (Product $product, int $index): array {
             $gallery = is_array($product->gallery) ? array_values(array_filter($product->gallery)) : [];
+            $hasDiscount = $product->hasActiveDiscount();
+            $effectivePrice = $product->discountedBasePrice();
 
             return [
                 'name' => $product->name,
-                'price' => 'Rp'.number_format((int) $product->base_price, 0, ',', '.'),
-                'raw_price' => (int) $product->base_price,
+                'price' => 'Rp'.number_format($effectivePrice, 0, ',', '.'),
+                'original_price' => $hasDiscount ? 'Rp'.number_format((int) $product->base_price, 0, ',', '.') : null,
+                'raw_price' => $effectivePrice,
+                'has_discount' => $hasDiscount,
+                'discount_badge' => $product->discountBadgeLabel(),
                 'category' => $product->category?->name ?? 'Handmade',
                 'image' => $gallery !== []
                     ? $product->getImageUrl('card')
