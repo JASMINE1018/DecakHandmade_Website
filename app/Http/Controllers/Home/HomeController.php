@@ -51,19 +51,39 @@ class HomeController extends Controller
     {
         return [
             [
-                'image' => asset('images/home/hero-display.webp'),
-                'title' => 'Cekik Bag Series',
-                'caption' => '100% Handmade Batik Fabric Strap',
+                'image' => asset('images/home/hero-slides/cekli-bagcharm.webp'),
+                'title' => 'Cekli Bag Charm',
+                'caption' => '100% Handmade Batik Fabric Accessories',
             ],
             [
-                'image' => asset('images/home/Rectangle.webp'),
-                'title' => 'The Bunga Series',
-                'caption' => 'Hand-stitched floral tote, one stitch at a time.',
+                'image' => asset('images/home/hero-slides/mogu-bag.webp'),
+                'title' => 'Mogu Bag',
+                'caption' => 'Thoughtfully crafted everyday tote for modern living.',
             ],
             [
-                'image' => asset('images/home/story-materials.webp'),
-                'title' => 'Selected Materials',
-                'caption' => 'Woven textures that carry the warmth of home.',
+                'image' => asset('images/home/hero-slides/mogu-cekli.webp'),
+                'title' => 'Mogu & Cekli Series',
+                'caption' => 'Playful handmade pairings with Indonesian textile heritage.',
+            ],
+            [
+                'image' => asset('images/home/hero-slides/round-cushion.webp'),
+                'title' => 'Round Cushion',
+                'caption' => 'Woven comfort styled for warm living spaces.',
+            ],
+            [
+                'image' => asset('images/home/hero-slides/square-windmill.webp'),
+                'title' => 'Windmill Cushion',
+                'caption' => 'Artisan patchwork crafted with circular textile care.',
+            ],
+            [
+                'image' => asset('images/home/hero-slides/neckpillow-twotone.webp'),
+                'title' => 'DuoTone Neck Pillow',
+                'caption' => 'Ergonomic travel comfort in signature batik tones.',
+            ],
+            [
+                'image' => asset('images/home/hero-slides/cekli-duck.webp'),
+                'title' => 'Cekli Duck Charm',
+                'caption' => 'Charming handcrafted details made to brighten your day.',
             ],
         ];
     }
@@ -159,42 +179,35 @@ class HomeController extends Controller
     }
 
     /**
-     * Empat kategori utama pada landing page.
+     * Tiga kategori utama pada section What We Do di landing page.
      *
-     * @return array<int, array{name: string, description: string, image: string, url: string}>
+     * @return array<int, array{name: string, description: string, image: string, url: string, external: bool}>
      */
     private function categories(): array
     {
-        $summaries = [
-            'rajut' => 'Everyday carry and warm pieces, shaped by hand.',
-            'aksesori' => 'Small details and charms that tell your story.',
-            'dekorasi-rumah' => 'Handcrafted touches for warm, cozy rooms.',
-            'hadiah-souvenir' => 'Thoughtful gift packages for special moments.',
+        return [
+            [
+                'name' => 'Home Décor',
+                'description' => 'Cushions, Runners, Bedding',
+                'image' => asset('images/home/what-we-do/home-decor.webp'),
+                'url' => route('catalog.index'),
+                'external' => false,
+            ],
+            [
+                'name' => 'Craft & Gift',
+                'description' => 'Bags, Pouches, Accessories, Gifts',
+                'image' => asset('images/home/what-we-do/craft-gift.webp'),
+                'url' => route('catalog.index'),
+                'external' => false,
+            ],
+            [
+                'name' => 'Creative Services',
+                'description' => 'Workshops, textile consultation, and custom production',
+                'image' => asset('images/home/what-we-do/creative-services.webp'),
+                'url' => $this->whatsappUrl(),
+                'external' => true,
+            ],
         ];
-
-        $images = [
-            'rajut' => 'images/home/Screenshot 2026-11-22 124540.webp',
-            'aksesori' => 'images/home/Screenshot 2026-11-22 125810.webp',
-            'dekorasi-rumah' => 'images/home/Screenshot 2026-11-22 130156.webp',
-            'hadiah-souvenir' => 'images/home/Screenshot 2026-11-22 130728.webp',
-        ];
-
-        $names = [
-            'rajut' => 'Knitwear',
-            'aksesori' => 'Accessories',
-            'dekorasi-rumah' => 'Home Decor',
-            'hadiah-souvenir' => 'Gifts & Souvenirs',
-        ];
-
-        return collect($summaries)
-            ->map(fn (string $description, string $slug): array => [
-                'name' => $names[$slug],
-                'description' => $description,
-                'image' => asset($images[$slug]),
-                'url' => route('catalog.index', ['categories' => [$slug]]),
-            ])
-            ->values()
-            ->all();
     }
 
     private function fallbackImage(?string $categorySlug, int $index): string

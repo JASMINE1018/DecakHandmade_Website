@@ -35,6 +35,17 @@ Route::post('midtrans/callback', [MidtransWebhookController::class, 'handle'])->
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('home', fn () => redirect()->route('home'));
 Route::view('our-story', 'story.index')->name('story.index');
+Route::view('sustainability', 'coming-soon.index', [
+    'pageTitle' => 'Sustainability',
+    'subtitle' => 'Our circular textile journey is being crafted — be the first to know when it’s available.',
+    'topic' => 'Sustainability',
+])->name('sustainability');
+Route::view('work-with-us', 'coming-soon.index', [
+    'pageTitle' => 'Work With Us',
+    'subtitle' => 'Wholesale, custom production, and creative collaborations — be the first to know when it’s available.',
+    'topic' => 'Work With Us',
+])->name('work-with-us');
+Route::view('customer-care', 'customer-care.index')->name('customer-care');
 
 /*
 |--------------------------------------------------------------------------

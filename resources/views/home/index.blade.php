@@ -101,39 +101,26 @@
                     Decak Handmade bridges traditional Indonesian craftsmanship and modern living through thoughtfully designed, exclusive handmade products, created with a circular approach to textile production
                 </p>
 
-                <div class="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-3">
-                    <div class="group">
-                        <span class="flex items-center gap-2.5 text-[#B86B4B]">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-                            </svg>
-                            <span class="line-expand h-px w-6 bg-[#B86B4B]/40"></span>
-                        </span>
-                        <h3 class="mt-3 text-xs font-semibold text-ink">Made with Heart</h3>
-                        <p class="mt-1 text-xs leading-relaxed text-muted">Every product is a reflection of dedication and great care.</p>
-                    </div>
+                @php
+                    $brandValues = [
+                        ['icon' => 'circular.png', 'label' => 'Circular Model'],
+                        ['icon' => 'upcycling.png', 'label' => 'Upcycling Innovation'],
+                        ['icon' => 'cultural.png', 'label' => 'Cultural Craftsmanship'],
+                        ['icon' => 'creative.png', 'label' => 'Creative Market'],
+                        ['icon' => 'lifestyle.png', 'label' => 'Lifestyle Brand'],
+                        ['icon' => 'personalized.png', 'label' => 'Personalized Craft'],
+                    ];
+                @endphp
 
-                    <div class="group">
-                        <span class="flex items-center gap-2.5 text-[#B86B4B]">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
-                            </svg>
-                            <span class="line-expand h-px w-6 bg-[#B86B4B]/40"></span>
-                        </span>
-                        <h3 class="mt-3 text-xs font-semibold text-ink">Meaningful Details</h3>
-                        <p class="mt-1 text-xs leading-relaxed text-muted">Prioritizing the finest details in every process.</p>
-                    </div>
-
-                    <div class="group">
-                        <span class="flex items-center gap-2.5 text-[#B86B4B]">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.05 4.575a1.575 1.575 0 1 0-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 0 1 3.15 0v2.925m-6.3 1.575H5.475a1.575 1.575 0 1 0 0 3.15h1.425m1.575-1.575v-1.5a1.575 1.575 0 0 1 3.15 0v1.5m-4.725 0h4.725m-4.725 0H4.875A2.625 2.625 0 0 0 2.25 15v.75a6.75 6.75 0 0 0 6.75 6.75h5.25A6.75 6.75 0 0 0 21 15.75V15a2.625 2.625 0 0 0-2.625-2.625h-2.1" />
-                            </svg>
-                            <span class="line-expand h-px w-6 bg-[#B86B4B]/40"></span>
-                        </span>
-                        <h3 class="mt-3 text-xs font-semibold text-ink">A Personal Work</h3>
-                        <p class="mt-1 text-xs leading-relaxed text-muted">Creating products that align with your unique story.</p>
-                    </div>
+                <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
+                    @foreach ($brandValues as $value)
+                        <div class="group flex items-center gap-3 rounded-xl bg-white/70 px-3.5 py-3 shadow-xs ring-1 ring-[#E5E0D8]/80 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm">
+                            <img src="{{ asset('images/home/brand-values/' . $value['icon']) }}"
+                                 alt="{{ $value['label'] }}"
+                                 class="h-8 w-8 shrink-0 object-contain transition-transform duration-300 group-hover:scale-110">
+                            <h3 class="text-xs font-semibold leading-snug text-ink">{{ $value['label'] }}</h3>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -234,21 +221,25 @@
                 </p>
             </div>
 
-            <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="mt-8 grid gap-6 md:grid-cols-3">
                 @foreach ($categories as $index => $category)
                     <a href="{{ $category['url'] }}"
+                       @if (! empty($category['external'])) target="_blank" rel="noopener" @endif
                        style="transition-delay: {{ $index * 100 }}ms"
-                       class="reveal-on-scroll group block overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-md">
+                       class="reveal-on-scroll group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-md">
                         <div class="overflow-hidden">
                             <img src="{{ $category['image'] }}" alt="{{ $category['name'] }}"
                                  class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                         </div>
 
-                        <div class="flex items-center justify-between px-3.5 py-3">
-                            <h3 class="text-xs font-semibold text-ink transition-colors group-hover:text-[#B86B4B]">{{ $category['name'] }}</h3>
+                        <div class="flex flex-1 items-start justify-between gap-3 px-4 py-4">
+                            <div>
+                                <h3 class="text-sm font-semibold text-ink transition-colors group-hover:text-[#B86B4B]">{{ $category['name'] }}</h3>
+                                <p class="mt-1 text-xs leading-relaxed text-muted">{{ $category['description'] }}</p>
+                            </div>
 
-                            <span class="text-[#B86B4B] transition-transform duration-300 group-hover:translate-x-1.5">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5">
+                            <span class="mt-0.5 shrink-0 text-[#B86B4B] transition-transform duration-300 group-hover:translate-x-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                                 </svg>
                             </span>

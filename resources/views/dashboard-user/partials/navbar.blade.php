@@ -17,7 +17,7 @@
                 <li>
                     <a href="{{ route('catalog.index') }}"
                        class="inline-block border-b pb-1 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('catalog.*') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
-                        CATALOG
+                        SHOP
                     </a>
                 </li>
                 <li>
@@ -103,7 +103,7 @@
                 <li>
                     <a href="{{ route('catalog.index') }}" @click="mobileOpen = false"
                        class="flex items-center justify-between border-b border-[#E5E0D8] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors {{ request()->routeIs('catalog.*') ? 'text-[#B86B4B]' : 'text-[#2B2520]' }}">
-                        <span>CATALOG</span>
+                        <span>SHOP</span>
                         @if(request()->routeIs('catalog.*'))
                             <span aria-hidden="true" class="h-px w-6 bg-[#B86B4B]"></span>
                         @endif

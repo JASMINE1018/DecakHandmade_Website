@@ -21,7 +21,7 @@
                     <a href="{{ route('home') }}" class="transition-colors hover:text-[#c06547]">Home</a>
                 </li>
                 <li class="text-[#d3c9c1]">/</li>
-                <li class="font-medium text-[#2c2420]">Catalog</li>
+                <li class="font-medium text-[#2c2420]">Shop</li>
             </ol>
         </nav>
 

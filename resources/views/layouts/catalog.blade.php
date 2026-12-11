@@ -17,7 +17,7 @@
     {{-- ═══════════════════════════════════════════════════════════ --}}
     {{--  NAVBAR                                                    --}}
     {{-- ═══════════════════════════════════════════════════════════ --}}
-    <header x-data="{ mobileOpen: false }" class="sticky top-0 z-50 border-b border-[#E5E0D8] bg-[#F9F6F1]/95 backdrop-blur-md">
+    <header x-data="{ mobileOpen: false, searchOpen: false }" @keydown.escape.window="searchOpen = false" class="sticky top-0 z-50 border-b border-[#E5E0D8] bg-[#F9F6F1]/95 backdrop-blur-md">
         <div class="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr] md:px-10 lg:px-16">
 
             {{-- ── Left: Logo ── --}}
@@ -28,23 +28,35 @@
 
             {{-- ── Centre: Nav links (desktop) ── --}}
             <nav aria-label="Main navigation" class="hidden md:block md:justify-self-center">
-                <ul class="flex items-center gap-7 lg:gap-9">
+                <ul class="flex items-center gap-5 lg:gap-7">
                     <li>
                         <a href="{{ route('home') }}"
-                           class="inline-block border-b pb-1 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('home') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
+                           class="inline-block whitespace-nowrap border-b pb-1 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('home') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
                             HOME
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('catalog.index') }}"
-                           class="inline-block border-b pb-1 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('catalog.*') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
-                            CATALOG
+                           class="inline-block whitespace-nowrap border-b pb-1 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('catalog.*') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
+                            SHOP
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('story.index') }}"
-                           class="inline-block border-b pb-1 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('story.*') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
+                           class="inline-block whitespace-nowrap border-b pb-1 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('story.*') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
                             OUR STORY
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('sustainability') }}"
+                           class="inline-block whitespace-nowrap border-b pb-1 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('sustainability') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
+                            SUSTAINABILITY
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('work-with-us') }}"
+                           class="inline-block whitespace-nowrap border-b pb-1 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] {{ request()->routeIs('work-with-us') ? 'border-[#B86B4B] text-[#B86B4B]' : 'border-transparent text-[#2B2520] hover:text-[#B86B4B]' }}">
+                            WORK WITH US
                         </a>
                     </li>
                 </ul>
@@ -52,27 +64,16 @@
 
             {{-- ── Right: Action icons ── --}}
             <div class="flex items-center justify-self-end gap-3 sm:gap-4 md:gap-5">
-                {{-- Search pill form --}}
-                <div class="hidden w-28 md:block lg:w-36 xl:w-44">
-                    <form action="{{ route('catalog.index') }}" method="GET" role="search" class="w-full">
-                        <label for="catalog-nav-search" class="sr-only">Search products</label>
-                        <div class="flex items-center rounded-full border border-[#D6CFC5] bg-transparent px-3.5 py-1.5 text-xs transition-colors focus-within:border-[#B86B4B]">
-                            <input
-                                id="catalog-nav-search"
-                                type="search"
-                                name="search"
-                                value="{{ request('search') }}"
-                                placeholder="Search products..."
-                                class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-[inherit] text-xs text-[#5C554F] shadow-none placeholder:text-[#8C837A] focus:border-0 focus:outline-none focus:ring-0"
-                            />
-                            <button type="submit" aria-label="Search" class="ml-2 inline-flex text-[#8C837A] transition-colors hover:text-[#B86B4B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B86B4B]">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-3.5 w-3.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                                </svg>
-                            </button>
-                        </div>
-                    </form>
-                </div>
+                {{-- Search toggle icon (desktop) --}}
+                <button type="button"
+                        @click="searchOpen = !searchOpen; if (searchOpen) { $nextTick(() => $refs.desktopSearchInput?.focus()) }"
+                        :aria-expanded="searchOpen"
+                        aria-label="Search products"
+                        class="hidden md:inline-flex text-[#2B2520] transition-colors hover:text-[#B86B4B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] p-1 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-[18px] w-[18px]">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+                </button>
 
                 {{-- User account icon --}}
                 <a href="{{ route('user.dashboard') }}" aria-label="My account" class="inline-flex text-[#2B2520] transition-colors hover:text-[#B86B4B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B86B4B] p-1">
@@ -101,6 +102,42 @@
             </div>
         </div>
 
+        {{-- ── Desktop pop-down search bar ── --}}
+        <div x-show="searchOpen" x-cloak
+             @click.outside="searchOpen = false"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2"
+             class="hidden border-t border-[#E5E0D8] bg-[#F9F6F1] px-6 py-4 md:block">
+            <form action="{{ route('catalog.index') }}" method="GET" role="search" class="mx-auto flex max-w-xl items-center gap-3">
+                <label for="catalog-nav-search" class="sr-only">Search products</label>
+                <div class="flex flex-1 items-center rounded-full border border-[#D6CFC5] bg-white px-4 py-2 text-xs transition-colors focus-within:border-[#B86B4B]">
+                    <input
+                        x-ref="desktopSearchInput"
+                        id="catalog-nav-search"
+                        type="search"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Search handmade cushions, bags, charms..."
+                        class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-[inherit] text-xs text-[#2B2520] shadow-none placeholder:text-[#8C837A] focus:border-0 focus:outline-none focus:ring-0"
+                    />
+                    <button type="submit" aria-label="Search" class="ml-2 inline-flex text-[#8C837A] transition-colors hover:text-[#B86B4B] cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                    </button>
+                </div>
+                <button type="button" @click="searchOpen = false" aria-label="Close search" class="p-1.5 text-[#8C837A] transition-colors hover:text-[#2B2520] cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+
         {{-- ── Mobile menu panel ── --}}
         <div x-show="mobileOpen" x-cloak
              x-transition:enter="transition ease-out duration-200"
@@ -124,7 +161,7 @@
                     <li>
                         <a href="{{ route('catalog.index') }}" @click="mobileOpen = false"
                            class="flex items-center justify-between border-b border-[#E5E0D8] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors {{ request()->routeIs('catalog.*') ? 'text-[#B86B4B]' : 'text-[#2B2520]' }}">
-                            <span>CATALOG</span>
+                            <span>SHOP</span>
                             @if(request()->routeIs('catalog.*'))
                                 <span aria-hidden="true" class="h-px w-6 bg-[#B86B4B]"></span>
                             @endif
@@ -135,6 +172,24 @@
                            class="flex items-center justify-between border-b border-[#E5E0D8] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors {{ request()->routeIs('story.*') ? 'text-[#B86B4B]' : 'text-[#2B2520]' }}">
                             <span>OUR STORY</span>
                             @if(request()->routeIs('story.*'))
+                                <span aria-hidden="true" class="h-px w-6 bg-[#B86B4B]"></span>
+                            @endif
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('sustainability') }}" @click="mobileOpen = false"
+                           class="flex items-center justify-between border-b border-[#E5E0D8] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors {{ request()->routeIs('sustainability') ? 'text-[#B86B4B]' : 'text-[#2B2520]' }}">
+                            <span>SUSTAINABILITY</span>
+                            @if(request()->routeIs('sustainability'))
+                                <span aria-hidden="true" class="h-px w-6 bg-[#B86B4B]"></span>
+                            @endif
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('work-with-us') }}" @click="mobileOpen = false"
+                           class="flex items-center justify-between border-b border-[#E5E0D8] py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors {{ request()->routeIs('work-with-us') ? 'text-[#B86B4B]' : 'text-[#2B2520]' }}">
+                            <span>WORK WITH US</span>
+                            @if(request()->routeIs('work-with-us'))
                                 <span aria-hidden="true" class="h-px w-6 bg-[#B86B4B]"></span>
                             @endif
                         </a>
@@ -177,7 +232,7 @@
     {{-- ═══════════════════════════════════════════════════════════ --}}
     {{--  MAIN CONTENT                                              --}}
     {{-- ═══════════════════════════════════════════════════════════ --}}
-    <main>
+    <main class="overflow-x-clip">
         @yield('content')
     </main>
 
@@ -198,41 +253,92 @@
 
             $footerWhatsapp = 'https://wa.me/'.($footerPhone !== '' ? $footerPhone : '6281234567890');
         }
+
+        $footerEmail = (string) \App\Models\Setting::get('store_email', 'hello@decakhandmade.web.id');
+        $waWithMessage = fn (string $topic): string => $footerWhatsapp.'?text='.rawurlencode("Halo Decak Handmade, saya tertarik untuk informasi mengenai {$topic}.");
     @endphp
 
-        <footer class="bg-[#2A231E] px-8 pb-10 pt-16 text-[#D8D2CB] md:px-16">
+    <footer class="bg-[#2A231E] px-6 pb-10 pt-14 text-[#D8D2CB] sm:px-10 md:px-16">
         <div class="mx-auto max-w-6xl">
-            <div class="grid grid-cols-1 gap-10 border-b border-[#3D342D] pb-14 md:grid-cols-12">
-                {{-- Brand --}}
-                <div class="md:col-span-4">
-                    <h2 class="mb-3 text-xl font-bold text-white tracking-tight" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            {{-- Top row: Brand & Studio Info + Back to top --}}
+            <div class="flex flex-col justify-between gap-6 border-b border-[#3D342D] pb-10 md:flex-row md:items-start">
+                <div class="max-w-md">
+                    <h2 class="text-xl font-bold tracking-tight text-white" style="font-family: 'Plus Jakarta Sans', sans-serif;">
                         Decak Handmade
                     </h2>
-                    <p class="max-w-xs text-xs leading-relaxed text-[#A89F96]">
+                    <p class="mt-2 text-xs leading-relaxed text-[#A89F96]">
                         Handmade pieces with a personal touch for every special story.
+                    </p>
+                    <p class="mt-3 text-xs leading-relaxed text-[#8C837A]">
+                        <a href="https://maps.google.com/?q=Jl.+Bendul+Merisi+Airdas+No.64C,+Wonocolo,+Surabaya+60239" target="_blank" rel="noreferrer" class="transition-colors hover:text-white">
+                            Jl. Bendul Merisi Airdas No.64C, Wonocolo, Surabaya 60239
+                        </a>
+                        <span class="block">Tue–Fri: 10.00–18.00 WIB · Sat–Sun: 10.00–17.00 WIB</span>
                     </p>
                 </div>
 
-                {{-- Visit Us --}}
-                <div class="md:col-span-5">
-                    <h3 class="mb-4 text-xs font-semibold tracking-wider text-white">Visit Us</h3>
-                    <div class="space-y-2.5 text-xs leading-relaxed text-[#A89F96]">
-                        <p>
-                            <a href="https://maps.google.com/?q=Jl.+Bendul+Merisi+Airdas+No.64C,+Wonocolo,+Surabaya+60239" target="_blank" rel="noreferrer" class="transition-colors hover:text-white">
-                                Jl. Bendul Merisi Airdas No.64C, Bendul Merisi,<br>
-                                Kec. Wonocolo, Surabaya, Jawa Timur 60239
-                            </a>
-                        </p>
-                        <p class="text-[#8C837A]">
-                            Tue–Fri: 10.00–18.00 WIB · Sat–Sun: 10.00–17.00 WIB
-                        </p>
-                    </div>
+                <button type="button"
+                        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+                        class="inline-flex w-fit items-center gap-2 rounded-full border border-[#4A4038] px-4 py-2 text-xs font-medium text-[#D8D2CB] transition-colors hover:border-[#B86B4B] hover:text-white cursor-pointer">
+                    <span>Back to top</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Middle row: 4-column secondary navigation --}}
+            <div class="grid grid-cols-2 gap-6 border-b border-[#3D342D] py-12 sm:gap-8 md:grid-cols-4">
+                {{-- Explore --}}
+                <div class="min-w-0">
+                    <h3 class="mb-4 text-xs font-semibold uppercase tracking-wider text-white">Explore</h3>
+                    <ul class="space-y-2.5 text-xs text-[#A89F96]">
+                        <li><a href="{{ route('home') }}" class="transition-colors hover:text-white">Home</a></li>
+                        <li><a href="{{ route('catalog.index') }}" class="transition-colors hover:text-white">Shop All</a></li>
+                        <li><a href="{{ route('home') }}#categories" class="transition-colors hover:text-white">Our Collections</a></li>
+                        <li><a href="{{ route('story.index') }}" class="transition-colors hover:text-white">Our Story</a></li>
+                        <li><a href="{{ route('sustainability') }}" class="transition-colors hover:text-white">Sustainability</a></li>
+                    </ul>
                 </div>
 
-                {{-- Contact Us --}}
-                <div class="md:col-span-3">
-                    <h3 class="mb-4 text-xs font-semibold tracking-wider text-white">Contact Us</h3>
+                {{-- Customer Care --}}
+                <div>
+                    <h3 class="mb-4 text-xs font-semibold uppercase tracking-wider text-white">Customer Care</h3>
+                    <ul class="space-y-2.5 text-xs text-[#A89F96]">
+                        <li><a href="{{ route('customer-care') }}#how-to-order" class="transition-colors hover:text-white">How to Order</a></li>
+                        <li><a href="{{ route('customer-care') }}#shipping" class="transition-colors hover:text-white">Shipping &amp; Delivery</a></li>
+                        <li><a href="{{ route('customer-care') }}#payment" class="transition-colors hover:text-white">Payment Information</a></li>
+                        <li><a href="{{ route('customer-care') }}#product-care" class="transition-colors hover:text-white">Product Care</a></li>
+                        <li><a href="{{ route('customer-care') }}#faqs" class="transition-colors hover:text-white">FAQs</a></li>
+                    </ul>
+                </div>
+
+                {{-- Work with Us --}}
+                <div>
+                    <h3 class="mb-4 text-xs font-semibold uppercase tracking-wider text-white">Work with Us</h3>
+                    <ul class="space-y-2.5 text-xs text-[#A89F96]">
+                        <li><a href="{{ $waWithMessage('Wholesale & Bulk Orders') }}" target="_blank" rel="noopener" class="transition-colors hover:text-white">Wholesale &amp; Bulk Orders</a></li>
+                        <li><a href="{{ $waWithMessage('Custom Products') }}" target="_blank" rel="noopener" class="transition-colors hover:text-white">Custom Products</a></li>
+                        <li><a href="{{ $waWithMessage('Corporate Gifts') }}" target="_blank" rel="noopener" class="transition-colors hover:text-white">Corporate Gifts</a></li>
+                        <li><a href="{{ $waWithMessage('Creative Services') }}" target="_blank" rel="noopener" class="transition-colors hover:text-white">Creative Services</a></li>
+                        <li><a href="{{ $waWithMessage('Collaboration') }}" target="_blank" rel="noopener" class="transition-colors hover:text-white">Collaboration</a></li>
+                    </ul>
+                </div>
+
+                {{-- Get in Touch --}}
+                <div>
+                    <h3 class="mb-4 text-xs font-semibold uppercase tracking-wider text-white">Get in Touch</h3>
                     <ul class="space-y-3 text-xs text-[#A89F96]">
+                        <li>
+                            <a href="{{ $footerWhatsapp }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 transition-colors hover:text-white">
+                                <span>WhatsApp</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:{{ $footerEmail }}" class="inline-flex items-center gap-2 transition-colors hover:text-white">
+                                <span>Email</span>
+                            </a>
+                        </li>
                         <li>
                             <a href="https://www.instagram.com/decak_handmades?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 transition-colors hover:text-white">
                                 <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#2A231E]">
@@ -242,12 +348,7 @@
                                         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
                                     </svg>
                                 </span>
-                                <span>@decak.handmade</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://wa.me/6281249674867" target="_blank" rel="noreferrer" class="transition-colors hover:text-white">
-                                WhatsApp Customer Service
+                                <span>Instagram (@decak.handmade)</span>
                             </a>
                         </li>
                     </ul>
