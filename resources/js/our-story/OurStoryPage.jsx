@@ -1,7 +1,5 @@
 import Reveal from './components/Reveal';
 import { HeartIcon, SearchIcon, StarIcon } from './components/icons';
-import StoryFooter from './components/StoryFooter';
-import StoryHeader from './components/StoryHeader';
 import WhatsAppButton from './components/WhatsAppButton';
 import { FONTS, STORY_IMAGES } from './theme';
 import { resolveAsset } from './utils';
@@ -415,29 +413,14 @@ export default function OurStoryPage({
         >
             <StoryFonts />
 
-            <StoryHeader
-                homeUrl={homeUrl}
-                catalogUrl={catalogUrl}
-                storyUrl={storyUrl}
-                userUrl={userUrl}
-                cartUrl={cartUrl}
-            />
-
-            <main>
+            <div>
                 <HeroSection image={image} />
                 <StartingSection image={image} />
                 <MadeWithHeartSection image={image} />
                 <ValuesSection />
                 <BentoGallerySection image={image} catalogUrl={catalogUrl} />
                 <KeepCreatingSection image={image} />
-            </main>
-
-            <StoryFooter
-                homeUrl={homeUrl}
-                catalogUrl={catalogUrl}
-                storyUrl={storyUrl}
-                testimonialUrl={testimonialUrl}
-            />
+            </div>
 
             <WhatsAppButton />
         </div>

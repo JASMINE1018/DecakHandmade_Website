@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#F9F6F1">
-    <title>Our Story — Decak Handmade</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/decak-logo.jpg') }}">
+@extends('layouts.catalog')
 
+@section('title', 'Our Story')
+
+@push('head')
     <script>
         window.__OUR_STORY_CONFIG__ = {
             homeUrl: @json(route('home')),
@@ -21,8 +17,9 @@
 
     @viteReactRefresh
     @vite(['resources/js/our-story/main.jsx'])
-</head>
-<body class="bg-[#F9F6F1]">
+@endpush
+
+@section('content')
     <div id="our-story-root"></div>
 
     <noscript>
@@ -30,5 +27,4 @@
             This page requires JavaScript to display our story.
         </p>
     </noscript>
-</body>
-</html>
+@endsection

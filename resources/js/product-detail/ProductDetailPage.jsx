@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import CartDrawer from './components/CartDrawer';
-import Footer from './components/Footer';
-import Navbar from './components/Navbar';
 import ProductGallery from './components/ProductGallery';
 import ProductInfo from './components/ProductInfo';
 import { product as defaultProduct } from './data/product';
@@ -201,17 +199,8 @@ export default function ProductDetailPage({ product = defaultProduct, appUrl = '
     };
 
     return (
-        <div className="flex min-h-screen flex-col bg-cream">
-            <Navbar
-                cartCount={cartCount}
-                appUrl={appUrl}
-                onOpenCart={() => {
-                    fetchCartSummary();
-                    setCartOpen(true);
-                }}
-            />
-
-            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+        <div className="flex flex-col bg-cream">
+            <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
                 {/* Breadcrumb */}
                 <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
                     <ol className="flex flex-wrap items-center gap-1.5">
@@ -263,9 +252,7 @@ export default function ProductDetailPage({ product = defaultProduct, appUrl = '
                         onToggleWishlist={handleToggleWishlist}
                     />
                 </div>
-            </main>
-
-            <Footer />
+            </div>
 
             <CartDrawer
                 open={cartOpen}
